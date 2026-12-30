@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Good Morning Report</title>
+<title>Daily KPI Tracker</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F6F9FD" id="tc">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Good Morning">
-<meta name="application-name" content="Good Morning">
+<meta name="apple-mobile-web-app-title" content="KPI Tracker">
+<meta name="application-name" content="KPI Tracker">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -169,6 +169,7 @@ main{padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
 .intro{overflow:hidden}
 .intro.fly{background:transparent;transition:background-color .5s}
 .intro.fly video,.intro.fly .ihalo{opacity:0!important;transition:opacity .4s}
+.links{max-height:86vh;overflow:auto}.lk{display:grid;grid-template-columns:minmax(5rem,8rem) minmax(0,1fr) auto;gap:.5rem;align-items:center;margin:.45rem 0}.lk input{width:100%;font:inherit;font-size:.82rem;padding:.35rem .5rem;border-radius:.5rem;border:1px solid var(--muted);background:var(--surface);color:var(--ink)}.links>.btn{margin-top:.6rem}
 .ilogo{position:absolute;left:0;top:0;width:600px;aspect-ratio:1491/780;transform-origin:0 0;pointer-events:none;visibility:hidden}
 .ilogo img,.shine{position:absolute;inset:0;width:100%;height:100%}
 .ilogo .pt{transform-origin:36.3% 60.5%;opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.85))}
@@ -185,7 +186,7 @@ body.introing #logo{visibility:hidden}
 <body>
 <svg class="pit" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA0DC" stop-opacity=".55"/><stop offset="1" stop-color="#0A4FA6" stop-opacity=".5"/></linearGradient></defs><g fill="url(#pg)" opacity=".55"><path d="M0 120h210l26 46h190l30 50h230l34 52h300l40-52h150l34-50h110l28-46h58v280H0z" opacity=".35"/><path d="M0 190h150l30 48h220l34 50h260l34 44h210l40-44h170l30-50h130l28-48h104v210H0z" opacity=".5"/><path d="M0 270h110l30 44h260l30 40h560l34-40h220l28-44h168v130H0z" opacity=".8"/></g></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-grow" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.3v.2"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7.5 15l4-5 3.5 3L20 7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4a8.2 8.2 0 1 0 10.3 10.3z"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
@@ -303,6 +304,12 @@ const Engine = (function () {
     if (id === 'ob') return L.some(r => r.ob > 0 || r.to > 0);
     if (id === 'ratio') return sum(L, 'ob') > 0 && sum(L, 'te') > 0;
     return calc(M, id, L).v != null;
+  }
+
+  /* Day and Week show only KPIs with day-wise figures. Month shows every KPI with month-wise figures. */
+  function inView(M, id, view, sites) {
+    if (view === 'month') return id === 'rank' ? has(M, id, sites) : id !== 'project' && rows(M, id, 'mon', sites).length > 0 && has(M, id, sites);
+    return !!K[id].daily && rows(M, id === 'project' ? 'target' : id, 'day', sites).length > 0 && has(M, id, sites);
   }
 
   /* ---------- the time axis ---------- */
@@ -453,7 +460,7 @@ const Engine = (function () {
     return out;
   }
 
-  return { MON, KPIS, K, PARTS, load, rows, calc, has, axis, line, total, rangeName, entities, project, fyList, fyOf, fyMonths, daysIn, monShort, monLong, dayShort, dayLong, fmt, show, unit, reading, alerts, sum };
+  return { MON, KPIS, K, PARTS, load, rows, calc, has, inView, axis, line, total, rangeName, entities, project, fyList, fyOf, fyMonths, daysIn, monShort, monLong, dayShort, dayLong, fmt, show, unit, reading, alerts, sum };
 })();
 
 /* =====================================================================
@@ -528,8 +535,16 @@ const Ribbon = (function () {
       f.ends = !mini && S.series.length > 1 && W >= 620;
       let rp = mini ? 6 : 14;
       if (f.ends) { cx.font = '600 ' + fs + 'px ' + FONT; rp = Math.min(W * .27, Math.max(...S.series.map(s => cx.measureText(s.name).width + cx.measureText('  ' + S.fmt(lastOf(s.vals))).width)) + fs * 1.9); }
-      f.x0 = mini ? 3 : Math.ceil(tw + fs * 1.1); f.x1 = W - rp - f.dx; f.y0 = (mini ? 9 : fs * 2.5) - f.dy; f.y1 = H - (mini ? 5 : fs * 2.1);
+      f.x0 = mini ? 3 : Math.ceil(tw + fs * 1.1); f.x1 = W - rp - f.dx; f.y0 = (mini ? 9 : fs * 2.5) - f.dy;
       f.pitch = n > 1 ? (f.x1 - f.x0 - fs * 1.6) / (n - 1) : 0; const inX = mini ? 4 : fs * .8;
+      // day-wise graphs name every day: one row if it fits, else two rows, else upright
+      f.lf = fs; f.lm = 0; let foot = fs * 2.1;
+      if (!mini && S.allX) {
+        if (f.pitch < fs * 1.7) f.lf = Math.max(8.5, Math.min(fs - 1.5, f.pitch * 1.05));
+        cx.font = '500 ' + f.lf + 'px ' + FONT; const wl = Math.max(...S.labels.map(l => cx.measureText(l.ax).width)); cx.font = '500 ' + fs + 'px ' + FONT;
+        if (f.pitch < wl + 2) { f.lm = f.pitch * 2 >= wl + 3 ? 1 : 2; foot = f.lm === 1 ? fs + f.lf * 2.2 : fs + wl; }
+      }
+      f.y1 = H - (mini ? 5 : foot);
       if (mini) f.pitch = n > 1 ? (f.x1 - f.x0 - 8) / (n - 1) : 0;
       f.X = i => n > 1 ? f.x0 + inX + i * f.pitch : (f.x0 + f.x1) / 2;
       f.Y = v => f.y1 - (v - f.lo) / (f.hi - f.lo) * (f.y1 - f.y0);
@@ -565,10 +580,14 @@ const Ribbon = (function () {
         // value lines on the front plane, at the true height
         c.textBaseline = 'middle'; c.textAlign = 'right'; c.font = '500 ' + f.fs + 'px ' + FONT;
         f.tk.forEach(v => { const y = Math.round(f.Y(v)) + .5; if (y < f.y0 - 2) return; c.strokeStyle = T.grid; c.beginPath(); c.moveTo(f.x0, y); c.lineTo(f.x1, y); c.stroke(); c.fillStyle = T.muted; c.fillText(S.axis(v), f.x0 - f.fs * .55, y); });
-        // time labels, only where they fit
-        c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-        const w = Math.max(...S.labels.map(l => c.measureText(l.ax).width)) + f.fs * .8, k = Math.max(1, Math.ceil(w / Math.max(1, f.pitch || w)));
-        for (let i = f.n - 1; i >= 0; i -= k) { const x = clamp(f.X(i), c.measureText(S.labels[i].ax).width / 2, W - c.measureText(S.labels[i].ax).width / 2); c.fillStyle = i === f.n - 1 ? T.ink : T.muted; c.fillText(S.labels[i].ax, x, H - f.fs * .55); }
+        // time labels: every day on day-wise graphs, otherwise only where they fit
+        c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = '500 ' + f.lf + 'px ' + FONT;
+        const w = Math.max(...S.labels.map(l => c.measureText(l.ax).width)) + f.fs * .8, k = S.allX ? 1 : Math.max(1, Math.ceil(w / Math.max(1, f.pitch || w)));
+        for (let i = f.n - 1; i >= 0; i -= k) {
+          const half = c.measureText(S.labels[i].ax).width / 2, x = clamp(f.X(i), half, W - half); c.fillStyle = i === f.n - 1 ? T.ink : T.muted;
+          if (f.lm === 2) { c.save(); c.translate(f.X(i), f.y1 + 5); c.rotate(-Math.PI / 2); c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(S.labels[i].ax, 0, 0); c.restore(); }
+          else c.fillText(S.labels[i].ax, x, H - f.fs * .55 - (f.lm === 1 && (f.n - 1 - i) % 2 === 0 ? f.lf * 1.15 : 0));
+        }
       }
       // soft shadow of the ribbon on the wall and floor (drawn off-canvas, only its shadow lands here)
       c.save(); c.shadowColor = T.dark ? 'rgba(0,0,0,.55)' : 'rgba(9,40,84,.30)'; c.shadowBlur = (mini ? 5 : 13) * R; const off = 4000; c.shadowOffsetX = (off + f.dx * 1.15) * R; c.shadowOffsetY = (mini ? 4 : 11) * R;
@@ -626,7 +645,7 @@ const Ribbon = (function () {
             trace(q); cx.lineWidth = f.lw; cx.strokeStyle = g; cx.stroke();
             cx.save(); cx.translate(0, -f.lw * .22); trace(q); cx.lineWidth = Math.max(1, f.lw * .24); cx.strokeStyle = 'rgba(255,255,255,.62)'; cx.stroke(); cx.restore();
           });
-          if (!mini) l.P.forEach((p, i) => { if (!p || i === idx) return; const lone = !l.P[i - 1] && !l.P[i + 1]; if (multi && f.pitch < 15 && !lone) return; ball(p[0], p[1], f.r, col, S.labels[i].part, a); });
+          if (!mini) l.P.forEach((p, i) => { if (!p || i === idx) return; const lone = !l.P[i - 1] && !l.P[i + 1]; if (multi && f.pitch < 15 && !lone && !S.allX) return; ball(p[0], p[1], S.allX ? Math.max(1.8, Math.min(f.r, f.pitch * .28)) : f.r, col, S.labels[i].part, a); });
           cx.globalAlpha = 1;
         });
       }
@@ -641,7 +660,7 @@ const Ribbon = (function () {
     function lastY(l, x) { for (const p of l.P) if (p && Math.abs(p[0] - x) < .5) return p[1]; return null; }
 
     function drawTarget(placed) {
-      const f = L, t = spec.target, q = pieces(t.vals.map((v, i) => v == null ? null : [f.X(i), f.Y(v)])); if (!q.length) return;
+      const f = L, t = spec.target, q = pieces(t.vals.map((v, i) => v == null ? null : [f.X(i), f.Y(v)])).map(s => curve(s, 12)); if (!q.length) return;
       cx.save(); cx.setLineDash([f.fs * .6, f.fs * .42]); cx.lineWidth = 2; cx.strokeStyle = T.target;
       q.forEach(s => { trace(s.length > 1 ? s : [[f.x0, s[0][1]], [f.x1, s[0][1]]]); cx.stroke(); }); cx.restore();
       const a = q[0][0], txt = t.label; cx.font = '600 ' + f.fs * .95 + 'px ' + FONT; const w = cx.measureText(txt).width + f.fs, h = f.fs * 1.6;
@@ -758,7 +777,7 @@ async function openScene(box, spec, o) {
   const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true }); ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.outputColorSpace = THREE.SRGBColorSpace;
   box.append(ren.domElement); ren.domElement.className = 'gl'; ren.domElement.tabIndex = 0; ren.domElement.setAttribute('aria-label', 'Rotating 3D chart. Drag to turn, pinch or scroll to zoom.');
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .1, 200), ctl = new OrbitControls(cam, ren.domElement);
-  const S = spec, N = S.labels.length, Z = S.series.length, tall = box.clientWidth < box.clientHeight, LX = tall ? 8 : 13, HY = tall ? 8.5 : 5.2, gap = Z > 1 ? Math.max(.95, Math.min(1.6, 9 / Z)) : 1, th = Z > 1 ? gap * .5 : .9, DZ = (Z - 1) * gap;
+  const S = spec, N = S.labels.length, Z = S.series.length, tall = box.clientWidth < box.clientHeight, LX = Math.max(tall ? 8 : 13, N * (tall ? .46 : .52)), HY = tall ? 8.5 : 5.2, gap = Z > 1 ? Math.max(.95, Math.min(1.6, 9 / Z)) : 1, th = Z > 1 ? gap * .5 : .9, DZ = (Z - 1) * gap;
   let lo = Infinity, hi = -Infinity; S.series.forEach(s => s.vals.forEach(x => { if (x != null) { lo = Math.min(lo, x); hi = Math.max(hi, x); } })); if (S.target) S.target.vals.forEach(x => { if (x != null) { lo = Math.min(lo, x); hi = Math.max(hi, x); } });
   if (S.zero || S.stacked) lo = 0; const tk = Ribbon.ticks(S.zero || S.stacked ? 0 : lo - (hi - lo) * .15, hi, 5); lo = tk[0]; hi = tk[tk.length - 1];
   const X = i => N > 1 ? -LX / 2 + i * LX / (N - 1) : 0, Y = x => (x - lo) / (hi - lo) * HY, ZZ = k => DZ / 2 - k * gap;
@@ -768,7 +787,14 @@ async function openScene(box, spec, o) {
   const fz = DZ + th + 1.6, floor = new THREE.Mesh(new THREE.PlaneGeometry(LX + 1.6, fz), new THREE.MeshStandardMaterial({ color: dark ? 0x17365c : 0xdfe9f6, roughness: .85 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.01; floor.receiveShadow = true; sc.add(floor);
   const lm = new THREE.LineBasicMaterial({ color: dark ? 0x4a6c94 : 0xa9bdd6 }), seg = a => sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(a.map(p => new THREE.Vector3(...p))), lm)), bz = -fz / 2, ink = v('--ink'), mut = v('--muted');
   tk.forEach(t => { const y = Y(t); seg([[-LX / 2 - .8, y, bz], [LX / 2 + .8, y, bz]]); seg([[-LX / 2 - .8, y, bz], [-LX / 2 - .8, y, fz / 2]]); const s = text(S.axis(t), tall ? .56 : .42, mut); s.position.set(-LX / 2 - 1.35, y, fz / 2); sc.add(s); });
-  const st = Math.max(1, Math.ceil(N / (tall ? 8 : 12))); for (let i = N - 1; i >= 0; i -= st) { const s = text(S.labels[i].ax, tall ? .56 : .42, mut); s.position.set(X(i), -.42, fz / 2 + .35); sc.add(s); seg([[X(i), 0, fz / 2], [X(i), 0, bz]]); }
+  const step = N > 1 ? LX / (N - 1) : LX, upright = sp => { sp.material.rotation = Math.PI / 2; return sp; };
+  const st = S.allX ? 1 : Math.max(1, Math.ceil(N / (tall ? 8 : 12)));
+  for (let i = N - 1; i >= 0; i -= st) {
+    const s = text(S.labels[i].ax, S.allX ? .34 : tall ? .56 : .42, mut); if (s.scale.x > step * st) { upright(s); s.center.set(1, .5); s.position.set(X(i), -.12, fz / 2 + .35); } else s.position.set(X(i), -.42, fz / 2 + .35);
+    sc.add(s); seg([[X(i), 0, fz / 2], [X(i), 0, bz]]);
+  }
+  // a value written above every point; upright when the points are close together
+  const value = (x, i, z, col) => { const s = text(S.fmt(x), tall ? .38 : .34, col, true); s.material.depthTest = false; s.renderOrder = 2; if (s.scale.x > step * .96) { upright(s); s.center.set(0, .5); } else s.center.set(.5, 0); s.position.set(X(i), Y(x) + .22, z); sc.add(s); };
   const balls = [], bg = new THREE.SphereGeometry((Z > 1 ? .12 : .17) * (tall ? .8 : 1), 20, 16);
   S.series.forEach((s, k) => {
     const col = new THREE.Color(s.color), z = ZZ(k), base = new THREE.Color(Ribbon.mix(s.color, dark ? '#0b1a30' : '#ffffff', .45)), topc = new THREE.Color(Ribbon.mix(s.color, '#ffffff', .35));
@@ -781,13 +807,14 @@ async function openScene(box, spec, o) {
       const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .32, metalness: .05, clearcoat: .7, clearcoatRoughness: .25, side: THREE.DoubleSide })); m.castShadow = m.receiveShadow = true; sc.add(m);
     });
     const bm = new THREE.MeshPhysicalMaterial({ color: col, roughness: .15, metalness: .1, clearcoat: 1 });
-    s.vals.forEach((x, i) => { if (x == null) return; const b = new THREE.Mesh(bg, bm); b.position.set(X(i), Y(x) + .02, z + th / 2); b.castShadow = true; b.userData = { i, k }; sc.add(b); balls.push(b); });
+    s.vals.forEach((x, i) => { if (x == null) return; const b = new THREE.Mesh(bg, bm); b.position.set(X(i), Y(x) + .02, z + th / 2); b.castShadow = true; b.userData = { i, k }; sc.add(b); balls.push(b); value(x, i, z + th / 2, Z > 1 ? Ribbon.mix(s.color, dark ? '#ffffff' : '#000000', .35) : ink); });
     if (Z > 1) { let li = s.vals.length - 1; while (li > 0 && s.vals[li] == null) li--; const t = text(s.name, .4, ink, true); t.center.set(0, .5); t.position.set(LX / 2 + 1.05, .05, z); sc.add(t); }
   });
-  if (S.target && !S.stacked) { const pts = S.target.vals.map((x, i) => x == null ? null : new THREE.Vector3(X(i), Y(x), DZ / 2 + th / 2 + .12)).filter(Boolean); if (pts.length > 1) { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: new THREE.Color(v('--target')), dashSize: .28, gapSize: .18 })); l.computeLineDistances(); sc.add(l); const t = text(S.target.label, .4, ink, true); t.center.set(0, 0); t.position.copy(pts[0]).add(new THREE.Vector3(0, .12, .1)); sc.add(t); } }
+  if (S.fore) S.fore.forEach((x, i) => { if (x != null && S.series[0].vals[i] == null) value(x, i, ZZ(0) + th / 2, mut); });   // expected days
+  if (S.target && !S.stacked) { const pts = Ribbon.pieces(S.target.vals.map((x, i) => x == null ? null : [X(i), Y(x)])).flatMap(q => Ribbon.curve(q, 10)).map(q => new THREE.Vector3(q[0], q[1], DZ / 2 + th / 2 + .12)); if (pts.length > 1) { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: new THREE.Color(v('--target')), dashSize: .28, gapSize: .18 })); l.computeLineDistances(); sc.add(l); const t = text(S.target.label, .4, ink, true); t.center.set(0, 0); t.position.copy(pts[0]).add(new THREE.Vector3(0, .12, .1)); sc.add(t); } }
   ctl.enableDamping = true; ctl.dampingFactor = .07; ctl.minDistance = 5; ctl.maxDistance = 70; ctl.maxPolarAngle = Math.PI * .495; ctl.target.set(Z > 1 ? .6 : 0, HY * .42, 0); ctl.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   // move the camera until the whole chart and its labels fit the screen
-  const wide = Z > 1 ? Math.max(...S.series.map(s => s.name.length)) * .2 + 1 : .4, corners = []; [-LX / 2 - 2.1, LX / 2 + 1 + wide].forEach(x => [-.75, HY + .2].forEach(y => [bz, fz / 2 + .5].forEach(z => corners.push(new THREE.Vector3(x, y, x > 0 && z > 0 ? DZ / 2 + .3 : z))))); let D0 = 20;
+  const wide = Z > 1 ? Math.max(...S.series.map(s => s.name.length)) * .2 + 1 : .4, corners = []; [-LX / 2 - 2.1, LX / 2 + 1 + wide].forEach(x => [-1.3, HY + 1.7].forEach(y => [bz, fz / 2 + .5].forEach(z => corners.push(new THREE.Vector3(x, y, x > 0 && z > 0 ? DZ / 2 + .3 : z))))); let D0 = 20;
   const fit = () => { const q = new THREE.Vector3(); D0 = 20; ctl.target.set(Z > 1 ? .8 : 0, HY * .42, 0); for (let n = 0; n < 14; n++) { view(AZ, EL); cam.updateMatrixWorld(); let a = 9, b = -9, c = 9, d = -9; corners.forEach(p => { q.copy(p).project(cam); a = Math.min(a, q.x); b = Math.max(b, q.x); c = Math.min(c, q.y); d = Math.max(d, q.y); }); const h = Math.tan(cam.fov * Math.PI / 360) * D0; ctl.target.y += (c + d) / 2 * h * .8; ctl.target.x += (a + b) / 2 * h * cam.aspect * .8; D0 = Math.max(8, Math.min(60, D0 * (1 + (Math.max((b - a) / 1.9, (d - c) / 1.86) - 1) * .8))); } };
   let dead = false, raf = 0, t0 = 0, hot = null, busy = true; const calm = o.calm(), view = (az, el) => { const d = D0; cam.position.set(ctl.target.x + d * Math.sin(az) * Math.cos(el), ctl.target.y + d * Math.sin(el), ctl.target.z + d * Math.cos(az) * Math.cos(el)); cam.lookAt(ctl.target); };
   const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (busy) { fit(); view(0, .2); } kick(); }, AZ = Z > 1 ? .62 : .5, EL = Z > 1 ? .5 : .38;
@@ -835,7 +862,7 @@ async function openScene(box, spec, o) {
     return id === 'ratio' && M.pair[S.scope] ? M.pair[S.scope].n : M.sites[S.scope].n;
   }
   function cmpEnts(id) { const e = E.entities(S.M, id); return e.filter(x => x.s.some(i => S.cmp.has(i))); }
-  const tabsNow = () => E.KPIS.filter(k => isCmp() ? E.entities(S.M, k.id).length > 1 && k.id !== 'rank' : k.id === 'ratio' && S.M.pair[S.scope] ? true : E.has(S.M, k.id, scopeSites(k.id)));
+  const tabsNow = () => E.KPIS.filter(k => E.inView(S.M, k.id, S.view, scopeSites(k.id)) && (!isCmp() || (k.id !== 'rank' && E.entities(S.M, k.id).length > 1)));
   const mainModels = id => { const have = new Set(E.rows(S.M, id, 'day', scopeSites(id)).concat(E.rows(S.M, id, 'mon', scopeSites(id))).filter(r => r.q > 0).map(r => r.m)); return S.M.D.main.filter(m => have.has(m)); };
 
   /* ---------- axis text in lakh and crore ---------- */
@@ -914,7 +941,7 @@ async function openScene(box, spec, o) {
     }
     const mx = Math.max(0, ...B.series.flatMap(s => s.vals.map(v => v || 0))), af = axisFmt(mx, k); B.axNote = af.n;
     const stacked = id === 'split' && !ents;
-    B.spec = { labels: ax.list.map(p => ({ ax: p.ax, long: p.long, part: p.part })), series: B.series, zero: !!k.zero, pct: !!k.pct, stacked, max: 24, target: B.target, axis: stacked ? v => v + ' h' : af.f, fmt: v => stacked ? E.fmt(v, 1) : (k.add && mx >= 1e5 && B.multi) ? af.f(v) : E.show(id, v, P), aria: k.name + '. ' + (B.read ? B.read.text : '') };
+    B.spec = { allX: ax.kind === 'day', labels: ax.list.map(p => ({ ax: p.ax, long: p.long, part: p.part })), series: B.series, zero: !!k.zero, pct: !!k.pct, stacked, max: 24, target: B.target, axis: stacked ? v => v + ' h' : af.f, fmt: v => stacked ? E.fmt(v, 1) : (k.add && mx >= 1e5 && B.multi) ? af.f(v) : E.show(id, v, P), aria: k.name + '. ' + (B.read ? B.read.text : '') };
     B.tip = i => tipFor(B, i);
     B.table = tableFor(B, P);
     return B;
@@ -932,7 +959,7 @@ async function openScene(box, spec, o) {
     L.forEach(x => B.series.push({ name: x.n, color: x.c, vals: cmp ? x.p.act.map((v, i) => v == null ? x.p.fore[i] : v) : x.p.act, tot: { v: x.p.fin, n: x.p.fin, d: 0, t: null }, p: x.p, ent: x.ent, res: [] }));
     const mx = Math.max(...L.map(x => x.p.fin)), af = axisFmt(mx, B.k); B.axNote = af.n; B.points = 9;
     B.read = { text: cmp ? 'Expected totals for ' + E.monLong(M.month) + ' if each site keeps its present pace.' : E.fmt(p.sofar) + ' ' + unit + ' in ' + p.days + ' reported days. At this pace the month will end near ' + E.fmt(p.fin) + ' ' + unit + '.' };
-    B.spec = { labels: Array.from({ length: end }, (_, i) => ({ ax: String(i + 1), long: (i + 1) + ' ' + E.monLong(M.month) + (i + 1 > p.lastD ? ' (expected)' : ''), part: cmp && i + 1 > p.lastD })), series: B.series, zero: true, axis: af.f, fmt: v => cmp ? af.f(v) : E.fmt(v), fore: cmp ? null : p.fore, aria: B.read.text };
+    B.spec = { allX: true, labels: Array.from({ length: end }, (_, i) => ({ ax: String(i + 1), long: (i + 1) + ' ' + E.monLong(M.month) + (i + 1 > p.lastD ? ' (expected)' : ''), part: cmp && i + 1 > p.lastD })), series: B.series, zero: true, axis: af.f, fmt: v => cmp ? af.f(v) : E.fmt(v), fore: cmp ? null : p.fore, aria: B.read.text };
     B.tip = i => { const d = B.spec.labels[i]; return el('div', {}, el('h4', {}, d.long), cmp ? B.series.slice().sort((a, b) => (b.vals[i] || 0) - (a.vals[i] || 0)).map(s => tipRow(s, E.fmt(s.vals[i]))) : [el('div', { class: 'v' }, E.fmt(p.act[i] != null ? p.act[i] : p.fore[i]) + ' ', el('span', { style: 'font-size:.7em' }, unit)), el('p', {}, p.act[i] != null ? 'Total since the 1st' : 'Expected total at the present pace')]); };
     B.table = { head: ['Date'].concat(B.series.map(s => s.name + ', ' + unit)), rows: B.spec.labels.map((l, i) => [l.long].concat(B.series.map(s => E.fmt(s.vals[i] != null ? s.vals[i] : cmp ? null : p.fore[i])))) };
     B.p = p; return B;
@@ -972,16 +999,15 @@ async function openScene(box, spec, o) {
     const c = Ribbon.Chart(box, B.spec, { calm, few: o.few, still: o.still || calm(), onHi: h => { st.hi = h; if (o.onHi) o.onHi(h); }, tip: (i, h, host, x, y) => { if (i < 0) return showTip(null); showTip(B.project ? B.tip(i) : tipFor(B, i, h), host, x, y); } });
     S.charts.push(c); return c;
   }
-  const dirTag = k => k.dir ? el('span', { class: 'tag flat' }, k.dir > 0 ? 'Higher is better' : 'Lower is better') : null;
+  
   function head(B, small, extra, btns) {
     const unit = B.unit ? ', ' + (B.k.pct ? '%' : B.unit) : '';
-    return el('div', { class: 'hd' + (small ? ' sm' : '') }, el('div', { class: 't' }, el('h2', {}, B.title || B.k.name, el('small', {}, (B.title || B.k.pct && /%/.test(B.k.name) ? '' : unit) + (B.axNote ? ' (' + B.axNote + ')' : ''))), el('div', { class: 'meta' }, dirTag(B.k), B.ax.note ? B.ax.note.split('. ').map(t => el('span', { class: 'tag warn' }, t)) : null, extra)), el('div', { class: 'bs' }, btns));
+    return el('div', { class: 'hd' + (small ? ' sm' : '') }, el('div', { class: 't' }, el('h2', {}, B.title || B.k.name, el('small', {}, (B.title || B.k.pct && /%/.test(B.k.name) ? '' : unit) + (B.axNote ? ' (' + B.axNote + ')' : ''))), el('div', { class: 'meta' }, B.ax.note ? B.ax.note.split('. ').map(t => el('span', { class: 'tag warn' }, t)) : null, extra)), el('div', { class: 'bs' }, btns));
   }
   const iconBtn = (n, label, fn, cls) => el('button', { type: 'button', class: 'btn sm ' + (cls || ''), 'aria-label': label, title: label, onclick: fn }, icon(n));
   function chartCard(B, o) {
     o = o || {}; const plot = el('div', { class: 'plot' }), flip = el('div', { class: 'flip' }), turn = () => { flip.classList.toggle('over180'); showTip(null); };
-    const front = el('div', { class: 'fr' }, head(B, o.small, null, [B.empty ? null : iconBtn('grow', 'Open full screen and 3D', () => zoom(B)), iconBtn('info', 'How this is calculated', () => about(B)), B.empty ? null : iconBtn('table', 'Show the figures', turn)]), !o.small && B.read ? el('p', { class: 'say' }, B.read.text) : null, o.filters, legend(B, () => chart), plot);
-    if (o.small && B.read) front.insertBefore(el('p', { class: 'say', style: 'font-size:.9rem' }, B.read.text), front.children[1]);
+    const front = el('div', { class: 'fr' }, head(B, o.small, null, [B.empty ? null : iconBtn('grow', 'Open full screen and 3D', () => zoom(B)), iconBtn('info', 'How this is calculated', () => about(B)), B.empty ? null : iconBtn('table', 'Show the figures', turn)]), o.filters, legend(B, () => chart), plot);
     const t = B.table || { head: [], rows: [] };
     const back = el('div', { class: 'bk' }, el('div', { class: 'hd sm' }, el('div', { class: 't' }, el('h2', {}, B.title || B.k.name)), el('div', { class: 'bs' }, iconBtn('chart', 'Back to the chart', turn))), el('div', { class: 'scr' }, dataTable(t)));
     flip.append(front, back); let chart = null;
@@ -990,8 +1016,8 @@ async function openScene(box, spec, o) {
     return card;
   }
   function oneNumber(B) {        // never a chart with a single dot
-    const s = B.series, P = opt(); if (B.multi) { const L = s.map(x => ({ s: x, v: x.vals.find(v => v != null) })).sort((a, b) => b.v - a.v), mx = Math.max(...L.map(x => x.v), 1e-9), i = B.ax.list.findIndex((_, j) => s.some(x => x.vals[j] != null)); return el('div', { class: 'scr go', style: 'height:100%;margin-top:.6rem' }, el('p', { class: 'mut', style: 'margin:0 0 .5rem' }, B.ax.list[i].long + ' only. The line starts when there are two periods to compare.'), L.map(x => el('div', { class: 'rk', style: 'grid-template-columns:minmax(6rem,11rem) 1fr' }, el('span', { class: 'p', style: 'font-weight:500' }, x.s.name), el('div', { class: 'br' }, el('i', { style: '--c:' + x.s.color + (x.v ? '' : ';display:none') + ';width:calc((100% - 6rem) * ' + (x.v / mx).toFixed(3) + ')' }), el('b', {}, E.show(B.id, x.v, P)))))); }
-    return el('div', { class: 'one', style: 'height:100%' }, s.map(x => { const i = x.vals.findIndex(v => v != null); return el('div', {}, B.multi ? el('p', {}, x.name) : null, el('div', { class: 'big', style: B.multi ? 'font-size:2rem' : '' }, E.show(B.id, x.vals[i], P)), i >= 0 && !B.multi ? el('p', {}, (B.k.pct ? '' : B.unit + ', ') + B.ax.list[i].long) : null); }), el('p', {}, 'The line starts when there are two periods to compare.'));
+    const s = B.series, P = opt(); if (B.multi) { const L = s.map(x => ({ s: x, v: x.vals.find(v => v != null) })).sort((a, b) => b.v - a.v), mx = Math.max(...L.map(x => x.v), 1e-9), i = B.ax.list.findIndex((_, j) => s.some(x => x.vals[j] != null)); return el('div', { class: 'scr go', style: 'height:100%;margin-top:.6rem' }, el('p', { class: 'mut', style: 'margin:0 0 .5rem' }, B.ax.list[i].long), L.map(x => el('div', { class: 'rk', style: 'grid-template-columns:minmax(6rem,11rem) 1fr' }, el('span', { class: 'p', style: 'font-weight:500' }, x.s.name), el('div', { class: 'br' }, el('i', { style: '--c:' + x.s.color + (x.v ? '' : ';display:none') + ';width:calc((100% - 6rem) * ' + (x.v / mx).toFixed(3) + ')' }), el('b', {}, E.show(B.id, x.v, P)))))); }
+    return el('div', { class: 'one', style: 'height:100%' }, s.map(x => { const i = x.vals.findIndex(v => v != null); return el('div', {}, B.multi ? el('p', {}, x.name) : null, el('div', { class: 'big', style: B.multi ? 'font-size:2rem' : '' }, E.show(B.id, x.vals[i], P)), i >= 0 && !B.multi ? el('p', {}, (B.k.pct ? '' : B.unit + ', ') + B.ax.list[i].long) : null); }));
   }
   function legend(B, get, modalOpen) {
     if (!B.multi || (isCmp() && innerWidth < 1000 && !modalOpen)) return null; const wide = innerWidth >= 1000 && !B.spec.stacked;
@@ -1018,17 +1044,25 @@ async function openScene(box, spec, o) {
       try { const s = await openScene(plot, B.spec, { calm, tip: (i, h, host, x, y) => i < 0 ? showTip(null) : showTip(B.project ? B.tip(i) : tipFor(B, i, h), host, x, y) }); wait.remove(); if (!on || !is3d) return s.destroy(); sc = s; { const h = el('div', { class: 'hint' }, 'Drag to turn. Pinch or scroll to zoom.'); plot.append(h); setTimeout(() => h.remove(), 4500); } }
       catch (e) { console.warn(e); if (!on || !is3d) return; is3d = false; b3.lastChild.textContent = '3D'; b3.disabled = true; b3.title = 'The 3D view is not available on this device'; plot.replaceChildren(); flat(); }
     }
-    openModal(el('div', { class: 'card' }, head(B, false, B.range ? el('span', { class: 'tag flat' }, scopeName(B.id) + ', ' + B.range) : null, [can3d ? b3 : null, el('button', { type: 'button', class: 'btn', 'aria-label': 'Close', onclick: closeModal }, icon('close'))]), B.read ? el('p', { class: 'say' }, B.read.text) : null, legend(B, () => c, true), plot), () => { on = false; if (c) c.destroy(); if (sc) sc.destroy(); }, B.k.name);
+    openModal(el('div', { class: 'card' }, head(B, false, B.range ? el('span', { class: 'tag flat' }, scopeName(B.id) + ', ' + B.range) : null, [can3d ? b3 : null, el('button', { type: 'button', class: 'btn', 'aria-label': 'Close', onclick: closeModal }, icon('close'))]), legend(B, () => c, true), plot), () => { on = false; if (c) c.destroy(); if (sc) sc.destroy(); }, B.k.name);
     if (can3d) flat(); else plot.append(oneNumber(B));
   }
 
-  /* ---------- side panel ---------- */
-  function statCard(B) {
-    const P = opt();
-    if (B.project) { const p = B.p; if (B.multi || !p) return null; return el('section', { class: 'card stat tilt', 'data-k': '3' }, el('h3', {}, 'Expected by ' + p.end + ' ' + E.monLong(p.mo)), el('div', { class: 'big' }, E.fmt(p.fin), el('small', {}, B.unit)), el('p', {}, 'So far ' + E.fmt(p.sofar) + ' ' + B.unit + ', up to ' + p.lastD + ' ' + E.monShort(p.mo) + '.'), el('p', {}, 'Average ' + E.fmt(p.rate) + ' ' + B.unit + ' a day over ' + p.days + ' reported days.')); }
-    const t = B.total; if (!t || t.v == null) return null; const g = gapText(B.id, t), f = figures(B.id, t);
-    return el('section', { class: 'card stat tilt', 'data-k': '3' }, el('h3', {}, (B.id === 'split' ? 'Working time, ' : '') + B.range), el('div', { class: 'big' }, E.show(B.id, t.v, P), el('small', {}, B.k.pct ? '' : B.unit)), g ? el('span', { class: 'tag ' + (g.ok ? 'good' : 'bad') }, icon(g.ok ? 'up' : 'down'), g.text + ' target' + (B.k.pct ? '' : ' of ' + E.fmt(t.t, 1))) : null, f ? el('p', {}, f + '.') : null);
+  /* ---------- one link for each site. Only the master link's data carries them. ---------- */
+  function copyText(text, btn) {
+    const done = ok => { btn.textContent = ok ? 'Copied' : 'Press and hold to copy'; setTimeout(() => btn.textContent = btn.dataset.t, 1800); };
+    const old = () => { const t = el('textarea', { style: 'position:fixed;opacity:0' }); t.value = text; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) { } t.remove(); done(ok); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done(true), old); else old();
   }
+  function siteLinks() {
+    const page = location.href.split('#')[0], L = (S.M.D.links || []).map(x => [x[0], page + '#k=' + x[1]]).sort((a, b) => a[0].localeCompare(b[0]));
+    const copyBtn = (label, text, cls) => el('button', { type: 'button', class: 'btn sm ' + (cls || ''), 'data-t': label, onclick: e => copyText(text, e.currentTarget) }, label);
+    openModal(el('div', { class: 'card pop links' }, el('div', { class: 'hd' }, el('div', { class: 't' }, el('h2', {}, 'Site links')), iconBtn('close', 'Close', closeModal)),
+      L.length ? [el('p', {}, 'Each link opens one site only. Send a link only to the people of that site.'), L.map(([n, u]) => el('div', { class: 'lk' }, el('b', {}, n), el('input', { type: 'text', readonly: true, value: u, 'aria-label': 'Link for ' + n, onfocus: e => e.target.select() }), copyBtn('Copy', u))), copyBtn('Copy all links', L.map(([n, u]) => n + ': ' + u).join('\n'), 'solid')]
+        : el('p', {}, S.offline ? 'Connect to the internet to see the links.' : 'The links are not in the data yet. Paste the new Code.gs in Apps Script and run refreshLinks once.')), null, 'Site links');
+  }
+
+  /* ---------- side panel ---------- */
   function spark(vals, color, small) {
     const s = document.createElementNS(NS, 'svg'), W = 74, H = 24, v = vals.filter(x => x != null); s.setAttribute('viewBox', '0 0 74 24'); s.setAttribute('class', 'spk'); if (small) { s.style.width = '3rem'; s.setAttribute('preserveAspectRatio', 'none'); } s.setAttribute('aria-hidden', 'true'); if (v.length < 2) return s;
     const lo = Math.min(...v), hi = Math.max(...v), d = Ribbon.pieces(vals.map((y, i) => y == null ? null : [2 + i * (W - 8) / Math.max(1, vals.length - 1), H - 4 - (y - lo) / ((hi - lo) || 1) * (H - 9)])).map(q => 'M' + q.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')).join('');
@@ -1080,33 +1114,32 @@ async function openScene(box, spec, o) {
   /* ---------- pages ---------- */
   function pageKpi(id) {
     if (id === 'rank') return pageRank(); const f = filters(id), B = build(id); let card; const get = () => card && card.chart;
-    card = chartCard(B, { filters: f }); const side = [statCard(B), listCard(B, get)].filter(Boolean);
+    card = chartCard(B, { filters: f }); const side = [listCard(B, get)].filter(Boolean);
     const page = el('div', { class: 'row kpage' + (side.length ? '' : ' solo'), style: side.length ? '' : 'grid-template-columns:minmax(0,1fr)' }, card, side.length ? el('div', { class: 'rail' }, side) : null); page.go = () => card.start(); return page;
   }
   function pageRank() {
     const M = S.M, k = E.K.rank, st = scopeSites('rank'), all = M.plants.filter(r => st.includes(r.s) && r.o > 0), models = [...new Set(all.map(r => r.m))].sort((a, b) => all.filter(r => r.m === b).length - all.filter(r => r.m === a).length); if (!models.includes(S.model)) S.model = '';
-    const model = S.model || models[0], years = [...new Set(all.map(r => E.fyOf(r.mo)))].sort(), y = years[years.length - 1], ms = [...new Set(all.filter(r => E.fyOf(r.mo) === y).map(r => r.mo))].sort(), at = ms.includes(S.rankAt) ? S.rankAt : '';
+    const model = S.model || models[0], years = [...new Set(all.map(r => E.fyOf(r.mo)))].sort(), y = years[years.length - 1], ms = [...new Set(all.filter(r => E.fyOf(r.mo) === y).map(r => r.mo))].sort(), at = ms.includes(S.rankAt) ? S.rankAt : ms[ms.length - 1];
     const R = all.filter(r => r.m === model && (at ? r.mo === at : E.fyOf(r.mo) === y)), by = new Map(); R.forEach(r => { const q = r.s + '|' + r.p, o = by.get(q) || { s: r.s, p: r.p, v: 0, o: 0, r: 0 }; o.v += r.v; o.o += r.o; o.r += r.r; by.set(q, o); });
-    const L = [...by.values()].map(o => Object.assign(o, { x: o.v / o.o })).sort((a, b) => b.x - a.x), mx = Math.max(...L.map(o => o.x), 1), when = at ? E.monLong(at) : E.monShort(ms[0]) + ' to ' + E.monLong(ms[ms.length - 1]);
+    const L = [...by.values()].map(o => Object.assign(o, { x: o.v / o.o })).sort((a, b) => b.x - a.x), mx = Math.max(...L.map(o => o.x), 1), when = at ? E.monLong(at) : '';
     const B = { id: 'rank', k, unit: k.unit, ax: { note: S.view === 'day' || S.view === 'week' ? 'Monthly data' : '' }, table: { head: ['Rank', 'Plant No', 'Site', 'm³ per hour', 'Volume, m³', 'Working hours', 'Repair hours'], rows: L.map((o, i) => [String(i + 1), o.p, M.sites[o.s].n, E.fmt(o.x, 1), E.fmt(o.v), E.fmt(o.o), E.fmt(o.r)]) } };
-    const read = L.length > 1 ? 'In ' + when + ', ' + L[0].p + ' is the best ' + model + ' at ' + E.fmt(L[0].x) + ' m³ an hour, and ' + L[L.length - 1].p + ' is the weakest at ' + E.fmt(L[L.length - 1].x) + '.' : L.length ? 'Only one ' + model + ' worked in ' + when + '.' : 'No machine worked in this period.';
     const list = el('div', { class: 'scr go', style: 'margin-top:.4rem' }, L.map((o, i) => el('div', { class: 'rk' }, el('span', { class: 'n' }, String(i + 1)), el('span', { class: 'p' }, o.p, isAll() ? el('small', {}, M.sites[o.s].n) : null), el('div', { class: 'br' }, el('i', { style: '--c:' + (isAll() ? siteCol(M.sites[o.s].c) : accent()) + ';width:calc((100% - 12.5rem) * ' + (o.x / mx).toFixed(3) + ')' }), el('span', {}, el('b', {}, E.fmt(o.x, 1)), ' ', el('span', { class: 'mut' }, 'repair ' + E.fmt(o.r) + ' h'))))));
     const flip = el('div', { class: 'flip' }), turn = () => flip.classList.toggle('over180');
-    flip.append(el('div', { class: 'fr' }, head(B, false, null, [iconBtn('info', 'How this is calculated', () => about(B)), iconBtn('table', 'Show the figures', turn)]), el('p', { class: 'say' }, read), el('div', { class: 'chips', style: 'margin:.35rem 0 .1rem' }, models.length > 1 ? choice('Excavator model', models.map(m => [m, m]), model, v => S.model = v) : null, choice('Period', [['', 'F.Y. ' + y + ' so far']].concat(ms.slice().reverse().map(m => [m, E.monLong(m)])), at, v => S.rankAt = v)), list), el('div', { class: 'bk' }, el('div', { class: 'hd sm' }, el('div', { class: 't' }, el('h2', {}, k.name + ', ' + when)), el('div', { class: 'bs' }, iconBtn('chart', 'Back to the chart', turn))), el('div', { class: 'scr' }, dataTable(B.table))));
+    flip.append(el('div', { class: 'fr' }, head(B, false, null, [iconBtn('info', 'How this is calculated', () => about(B)), iconBtn('table', 'Show the figures', turn)]), el('div', { class: 'chips', style: 'margin:.35rem 0 .1rem' }, models.length > 1 ? choice('Excavator model', models.map(m => [m, m]), model, v => S.model = v) : null, choice('Period', ms.slice().reverse().map(m => [m, E.monLong(m)]), at, v => S.rankAt = v)), list), el('div', { class: 'bk' }, el('div', { class: 'hd sm' }, el('div', { class: 't' }, el('h2', {}, k.name + ', ' + when)), el('div', { class: 'bs' }, iconBtn('chart', 'Back to the chart', turn))), el('div', { class: 'scr' }, dataTable(B.table))));
     const p = el('div', { class: 'row' }, el('section', { class: 'card ch long' }, flip)); p.go = () => { }; return p;
   }
   function pageOverview() {
-    const M = S.M, st = scopeSites(), five = ['target', 'coal', 'ob', 'avail', 'lost'].filter(id => E.has(M, id, st)), after = [];
+    const M = S.M, st = scopeSites(), five = ['target', 'coal', 'ob', 'avail', 'lost'].filter(id => E.inView(M, id, S.view, st)), after = [];
     const cards = five.map((id, n) => {
-      const k = E.K[id], hero = n === 0, day = E.rows(M, id, 'day', st).length > 0, dax = E.axis(M, id, day ? 'day' : 'month', null, st, true), L = E.line(M, id, dax, st, opt()), r = E.reading(M, id, dax, L, opt()), tot = day ? E.total(M, id, dax, st, opt()) : E.total(M, id, E.axis(M, id, 'fy', null, st, true), st, opt());
+      const k = E.K[id], hero = n === 0, day = S.view !== 'month', dax = E.axis(M, id, S.view, S.fy, st, true), L = E.line(M, id, dax, st, opt()), r = E.reading(M, id, dax, L, opt()), tot = day ? E.total(M, id, dax, st, opt()) : null;
       const sp = el('div', { class: 'sp' }), P = opt(), u = E.unit(id, P); if (!r) return null; const when = dax.list[r.i];
       let tag = null; if (r.d != null) { const flat = !r.d, t = flat ? 'No change' : k.pct ? E.fmt(Math.abs(r.d), 1) + ' pts' : r.b.v ? E.fmt(Math.abs(r.d / (when.part ? r.b.v / dax.list[r.j].days : r.b.v)) * 100) + '%' : E.fmt(Math.abs(r.d), k.dp); tag = el('span', { class: 'tag ' + (flat ? 'flat' : r.tone > 0 ? 'good' : 'bad') }, flat ? null : icon(r.d > 0 ? 'up' : 'down'), t); }
       after.push(() => S.charts.push(Ribbon.Chart(sp, { labels: dax.list.map(p => ({ ax: p.ax })), series: [{ name: '', color: hero ? (dark() ? '#EAF3FF' : '#DCEBFF') : accent(), vals: L.map(x => x.v) }], zero: !!k.add, pct: k.pct, axis: String, fmt: String }, { mini: true, calm, still: calm() })));
-      return el('button', { type: 'button', class: 'card kpi tilt' + (hero ? ' hero' : ''), 'data-k': '4', onclick: () => go(id), 'aria-label': k.name + ', open details' }, el('h3', {}, id === 'lost' ? 'Avoidable lost hours' : k.name), el('div', { class: 'big' }, E.show(id, r.now.v, P), el('small', {}, k.pct ? '' : id === 'lost' ? 'a day per machine' : u)), el('div', { class: 'sub', style: 'display:flex;gap:.45rem;align-items:center' }, el('span', {}, when.short + (when.part ? ' so far' : '')), tag), el('div', { class: 'sub' }, (day ? 'Month to date ' : 'Year to date '), el('b', {}, E.show(id, tot.v, P))), sp);
+      return el('button', { type: 'button', class: 'card kpi tilt' + (hero ? ' hero' : ''), 'data-k': '4', onclick: () => go(id), 'aria-label': k.name + ', open details' }, el('h3', {}, id === 'lost' ? 'Avoidable lost hours' : k.name), el('div', { class: 'big' }, E.show(id, r.now.v, P), el('small', {}, k.pct ? '' : id === 'lost' ? 'a day per machine' : u)), el('div', { class: 'sub', style: 'display:flex;gap:.45rem;align-items:center' }, el('span', {}, when.short + (when.part ? ' so far' : '')), tag), day ? el('div', { class: 'sub' }, 'Month to date ', el('b', {}, E.show(id, tot.v, P))) : null, sp);
     }).filter(Boolean);
     const A = E.alerts(M, st), names = A.length === 1 ? '1 point' : A.length + ' points';
     const al = el('section', { class: 'card al' }, el('h2', {}, 'Needs attention', A.length ? el('small', {}, names) : null), A.length ? el('ul', {}, A.map(a => { const inner = [icon(a.kind === 'bad' ? 'down' : 'warn'), el('b', {}, a.head), el('span', {}, a.text)], act = a.kpi ? () => go(a.kpi) : isAll() && a.site != null ? () => { S.scope = a.site; go(a.data ? 'overview' : 'target'); } : a.kind === 'bad' ? () => go('target') : null; return el('li', { class: a.kind }, act ? el('button', { type: 'button', onclick: act }, inner) : el('div', {}, inner)); })) : el('p', { class: 'mut' }, 'Nothing needs attention in the latest data.'));
-    const tr = ['ob', 'coal'].filter(id => E.has(M, id, st)).map(id => { const B = build(id, { sites: st, plain: true }); return chartCard(B, { small: true }); });
+    const tr = ['ob', 'coal'].filter(id => E.inView(M, id, S.view, st)).map(id => { const B = build(id, { sites: st, plain: true }); return chartCard(B, { small: true }); });
     const page = el('div', { style: 'display:contents' }, el('div', { class: 'kpis', style: cards.length < 5 && innerWidth > 1100 ? 'grid-template-columns:1.18fr repeat(' + (cards.length - 1) + ',1fr)' : '' }, cards), el('div', { class: 'row over' + (tr.length < 2 ? ' two' : '') }, al, tr)); page.go = () => { after.forEach(f => f()); tr.forEach(c => c.start()); }; return page;
   }
 
@@ -1151,16 +1184,17 @@ async function openScene(box, spec, o) {
     const M = S.M, D = M.D, name = scopeName(), all = isAll() || isCmp();
     const col = all ? null : siteCol(M.sites[S.scope].c), rs = document.documentElement.style; if (col) { rs.setProperty('--acc', col); rs.setProperty('--acc1', Ribbon.mix(col, '#ffffff', .24)); rs.setProperty('--acc3', Ribbon.mix(col, '#000000', .42)); } else ['--acc', '--acc1', '--acc3'].forEach(v => rs.removeProperty(v));
     const lastD = all ? M.latest : M.day.filter(r => r.s === S.scope).reduce((z, r) => r.p > z ? r.p : z, ''), lastM = M.mon.filter(r => all || r.s === S.scope).reduce((z, r) => r.mo > z ? r.mo : z, '');
-    $('#ttl').replaceChildren(el('h1', {}, M.master ? 'Good Morning Report' : name), el('p', {}, M.master ? null : el('span', { class: 'wd' }, 'Good Morning Report. '), 'Data up to ' + (lastD && lastD.slice(0, 7) >= lastM ? E.dayLong(lastD) : E.monLong(lastM)), el('span', { class: 'wd' }, '. Updated ' + new Date(D.saved).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })))); document.title = (M.master ? '' : name + ' ') + 'Good Morning Report';
+    $('#ttl').replaceChildren(el('h1', {}, M.master ? 'Daily KPI Tracker' : name), el('p', {}, M.master ? null : el('span', { class: 'wd' }, 'Daily KPI Tracker. '), 'Data up to ' + (lastD && lastD.slice(0, 7) >= lastM ? E.dayLong(lastD) : E.monLong(lastM)), el('span', { class: 'wd' }, '. Updated ' + new Date(D.saved).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })))); document.title = (M.master ? '' : name + ' ') + 'Daily KPI Tracker';
     const kids = [];
     if (M.master) {
-      const list = [['all', 'All sites', null], ['compare', 'Compare sites', null]].concat(M.sites.map((s, i) => [i, s.n, siteCol(s.c)])), btn = el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': 'Choose site: ' + scopeName() }, col ? el('span', { class: 'dot', style: 'background:' + col }) : icon(isCmp() ? 'compare' : 'all'), el('b', {}, scopeName()), icon('chev')), box = el('div', { class: 'pick' }, btn);
+      const list = azSites(M).map(i => [i, M.sites[i].n, siteCol(M.sites[i].c)]).concat([['all', 'All sites', null], ['compare', 'Compare sites', null]]), btn = el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': 'Choose site: ' + scopeName() }, col ? el('span', { class: 'dot', style: 'background:' + col }) : icon(isCmp() ? 'compare' : 'all'), el('b', {}, scopeName()), icon('chev')), box = el('div', { class: 'pick' }, btn);
       let menu = null; const close = f => { if (!menu) return; menu.remove(); menu = null; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', out, true); if (f) btn.focus(); }, out = e => { if (!box.contains(e.target)) close(); };
-      btn.onclick = () => { if (menu) return close(); menu = el('div', { class: 'menu', role: 'listbox', 'aria-label': 'Sites' }, list.map(([v, t, c], i) => [i === 2 ? el('hr') : null, el('button', { type: 'button', role: 'option', 'aria-selected': String(v === S.scope), onclick: () => { close(); if (v === 'compare' && (S.kpi === 'overview' || S.kpi === 'rank')) S.kpi = 'target'; S.scope = v; S.model = ''; render(); } }, c ? el('span', { class: 'dot', style: 'background:' + c }) : icon(v === 'all' ? 'all' : 'compare'), t)])); box.append(menu); btn.setAttribute('aria-expanded', 'true'); (menu.querySelector('[aria-selected=true]') || menu.firstChild).focus(); document.addEventListener('pointerdown', out, true); menu.onkeydown = e => { const b = [...menu.querySelectorAll('button')], i = b.indexOf(document.activeElement); if (e.key === 'Escape') { e.stopPropagation(); close(true); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); b[(i + (e.key === 'ArrowDown' ? 1 : b.length - 1)) % b.length].focus(); } }; };
+      btn.onclick = () => { if (menu) return close(); menu = el('div', { class: 'menu', role: 'listbox', 'aria-label': 'Sites' }, list.map(([v, t, c], i) => [i === M.sites.length ? el('hr') : null, el('button', { type: 'button', role: 'option', 'aria-selected': String(v === S.scope), onclick: () => { close(); if (v === 'compare' && (S.kpi === 'overview' || S.kpi === 'rank')) S.kpi = 'target'; S.scope = v; S.model = ''; render(); } }, c ? el('span', { class: 'dot', style: 'background:' + c }) : icon(v === 'all' ? 'all' : 'compare'), t)])); box.append(menu); btn.setAttribute('aria-expanded', 'true'); (menu.querySelector('[aria-selected=true]') || menu.firstChild).focus(); document.addEventListener('pointerdown', out, true); menu.onkeydown = e => { const b = [...menu.querySelectorAll('button')], i = b.indexOf(document.activeElement); if (e.key === 'Escape') { e.stopPropagation(); close(true); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); b[(i + (e.key === 'ArrowDown' ? 1 : b.length - 1)) % b.length].focus(); } }; };
       kids.push(box);
     }
-    kids.push(seg('Period', [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['fy', 'F.Y.']], S.view, v => { S.view = v; }));
+    kids.push(seg('Period', [['day', 'Day'], ['week', 'Week'], ['month', 'Month']], S.view, v => { S.view = v; }));
     kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': dark() ? 'Use the light theme' : 'Use the dark theme', title: dark() ? 'Light theme' : 'Dark theme', onclick: () => { document.documentElement.dataset.theme = dark() ? 'light' : 'dark'; store.set('gm.theme', dark() ? 'dark' : 'light'); $('#tc').content = dark() ? '#0A1A2E' : '#F6F9FD'; render({ still: true }); } }, icon(dark() ? 'sun' : 'moon')));
+    if (M.master && isAll()) kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': 'Site links', title: 'Copy the site links', onclick: siteLinks }, icon('link'), el('span', { class: 'wd' }, 'Site links')));
     if (!installed() && !justInstalled) kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': 'Install as an app', title: 'Install as an app', onclick: install }, icon('install')));
     $('#tools').replaceChildren(...kids);
   }
@@ -1181,11 +1215,11 @@ async function openScene(box, spec, o) {
 
   function render(o) {
     o = o || {}; const M = S.M; if (!M) return; showTip(null); S.charts.forEach(c => c.destroy()); S.charts = [];
-    if (typeof S.scope === 'number' && !M.sites[S.scope]) S.scope = M.master ? 'all' : 0; if (!M.master) S.scope = 0; if (!S.cmp) S.cmp = new Set(M.all.filter(i => E.has(M, 'project', [i])));
+    if (typeof S.scope === 'number' && !M.sites[S.scope]) S.scope = M.master ? azSites(M)[0] : 0; if (!M.master) S.scope = 0; if (!S.cmp) S.cmp = new Set(M.all.filter(i => E.has(M, 'project', [i])));
     if (isCmp() && [...S.cmp].filter(i => i < M.all.length).length < 2) S.cmp = new Set(M.all);
-    if (!steps().includes(S.kpi)) S.kpi = steps()[0]; top(); tabs();
+    if (!steps().includes(S.kpi)) S.kpi = steps()[0] || 'overview'; top(); tabs();
     if (isCmp() && cmpEnts(S.kpi === 'project' ? 'target' : S.kpi).length < 2) E.entities(M, S.kpi === 'project' ? 'target' : S.kpi).slice(0, 4).forEach(e => e.s.forEach(i => S.cmp.add(i)));
-    const page = S.kpi === 'overview' ? pageOverview() : pageKpi(S.kpi); $('#main').replaceChildren(...notes(), page); placeSegs(); const t = performance.now(); page.go();
+    const none = !tabsNow().length, page = none ? el('section', { class: 'card pop' }, el('p', {}, 'No ' + (S.view === 'month' ? 'month' : 'day') + '-wise data for ' + scopeName() + '.')) : S.kpi === 'overview' ? pageOverview() : pageKpi(S.kpi); if (none) page.go = () => { }; $('#main').replaceChildren(...notes(), page); placeSegs(); const t = performance.now(); page.go();
     if (o.still) S.charts.forEach(c => c.leave()); store.set('gm.ui.' + S.key.slice(0, 6), JSON.stringify({ scope: S.scope, kpi: S.kpi, view: S.view }));
     requestAnimationFrame(() => { if (performance.now() - t > 420) { slow++; if (slow > 3) { slowDevice = true; document.body.classList.add('calm'); } } });
   }
@@ -1206,16 +1240,18 @@ async function openScene(box, spec, o) {
   function gate(title, text, btn) { closeModal(); $('#gate').hidden = false; $('#gate').replaceChildren(el('img', { src: $('#logo').src, alt: 'AMPL' }), el('h1', {}, title), el('p', {}, text), btn ? el('button', { type: 'button', class: 'btn solid', onclick: () => { $('#gate').hidden = true; load(); } }, btn) : null); splashOff(); }
   function splashOff() { const s = $('#splash'); if (s) { s.classList.add('off'); setTimeout(() => s.remove(), 500); } }
   const wrong = () => { S.M = null; if (store.get('gm.key') === S.key) store.del('gm.key'); store.del('gm.d.' + S.key.slice(0, 6)); stop(); gate('Please use the link given to you', 'This page opens only with a full link. If your link has stopped working, ask for a new one.'); };
+  const azSites = M => M.all.slice().sort((a, b) => M.sites[a].n.localeCompare(M.sites[b].n));
   function accept(raw, fromStore) {
     const D = JSON.parse(raw.data), first = !S.M; S.version = raw.version; S.notice = raw.notice || ''; S.offline = !!fromStore; S.M = E.load(D);
-    if (first) { let u = {}; try { u = JSON.parse(store.get('gm.ui.' + S.key.slice(0, 6)) || '{}'); } catch (_) { } if (['day', 'week', 'month', 'fy'].includes(u.view)) S.view = u.view; if (u.kpi) S.kpi = u.kpi; S.scope = S.M.master ? (u.scope === 'compare' || typeof u.scope === 'number' ? u.scope : 'all') : 0; }
+    if (first) { let u = {}; try { u = JSON.parse(store.get('gm.ui.' + S.key.slice(0, 6)) || '{}'); } catch (_) { } if (['day', 'week', 'month'].includes(u.view)) S.view = u.view; if (u.kpi) S.kpi = u.kpi; S.scope = S.M.master ? azSites(S.M)[0] : 0; }
     $('#gate').hidden = true; if (modal) closeModal(); render({ still: !first }); splashOff();
   }
   async function load() {
     if (busy) { again = true; return; } busy = true;
     try {
       const r = await fetch(base + '/view/' + S.key + '.json', { cache: 'no-store' }); if (r.status === 401 || r.status === 403) return wrong(); if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json(); if (!j || !j.data) return wrong(); accept(j); store.set('gm.d.' + S.key.slice(0, 6), JSON.stringify(j)); store.set('gm.key', S.key); ownManifest(); retry = 0; listen();
+      const j = await r.json(); if (!j || !j.data) return wrong(); accept(j); const lean = JSON.parse(j.data); delete lean.links;   // the site links are never saved on the device
+      store.set('gm.d.' + S.key.slice(0, 6), JSON.stringify(Object.assign({}, j, { data: JSON.stringify(lean) }))); store.set('gm.key', S.key); ownManifest(); retry = 0; listen();
     } catch (e) {
       console.warn('Load failed', e); if (!S.M) { let old = null; try { old = JSON.parse(store.get('gm.d.' + S.key.slice(0, 6))); } catch (_) { } if (old && old.data) accept(old, true); else gate('The data could not be loaded', 'Check the internet connection and try again.', 'Try again'); } else if (!S.offline) { S.offline = true; render({ still: true }); }
       clearTimeout(retry); retry = setTimeout(load, 20000);

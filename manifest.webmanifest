@@ -1,6 +1,6 @@
 {
-  "name": "AMPL Good Morning Report",
-  "short_name": "Good Morning",
+  "name": "AMPL Daily KPI Tracker",
+  "short_name": "KPI Tracker",
   "description": "Daily production dashboard",
   "lang": "en-IN",
   "display": "standalone",

@@ -1,6 +1,6 @@
 /* Keeps the app's own files on the device, so it opens quickly and also without internet.
    The dashboard data is never handled here: it goes straight to Firebase. */
-const CACHE = 'ampl-gm-v4';
+const CACHE = 'ampl-gm-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon.ico', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'icon-maskable-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'intro.mp4'];
 const LIBRARIES = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];

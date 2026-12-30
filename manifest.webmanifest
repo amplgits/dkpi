@@ -1,0 +1,18 @@
+{
+  "name": "AMPL Good Morning Report",
+  "short_name": "Good Morning",
+  "description": "Daily production dashboard",
+  "lang": "en-IN",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F9FD",
+  "theme_color": "#F6F9FD",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

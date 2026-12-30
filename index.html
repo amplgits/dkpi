@@ -10,10 +10,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Good Morning">
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEX////+//////7//+f//v7//v3+/v/+/v7+/v3//f39/v78/f77/f77/P36+/3//fv7+vv9+er++qf8683+28TS3ejB0uT+6X796Cr+1jf9vWX9uQn9xQH9tQG8xtSuvc2gu9eTrsz+nDv9mwf9nQGepKb9iQ39gBb8cCD9bQF9ocdwj69akcpVhLhbeZ06ap8vesgnbLX6WB/1OAx5P10sV4oOVJ0GRokDP4ICNXcAUKYAQ5AAPYUANoEAMncAKGxNX5veAAADbklEQVR4Xu2U2baaShCGSxQ4yoZmkEFoVAaJgIDDQZDx/d8qqyF7yIkrcSe5OBf+F726W+rrqr9qCfDUU0/9vzWb/Vl+vxtOf3t2BuYS5r+Tw2xAIFheXPqV9gnNFRIMQIMbhsthS6HPVDM/uwogmIEUhKFLCvpcFhScL6EONAI5CMNAApoGyVQep8xhfwlDHRDofhAEMiBQ3MtYykNCYF7CMNABTN/zfB1g6b168ZCI+WEY+AqsbM/zTUqxAgJ42Ahqhs5hEPgrpNu2bZuwIpVIDwIoaux/4Hm2LGPLsnUFe17g0jQ1o35RwRwNUzdDCLmh59srGWOMZR37nq/TD3qI0PCM8sW3LRKLsWxgy7cQgCShn9owh6V5Pp/3rmnKU1gGvoV12TBWBGArU30VfNn/tJfz2fIyKAx8a6Uoro2NqW7IsoGxLGM/CMO9RP93ojng2Fdn5jASSAttrCsmNqZTHSmGIevY9rxwf68T4gdjEUjnEeBZFjYURVdgCoo+VTC2/MBVJsSDySgSxy7E3W4nsh9ygOWZEHzfxtiYAppwFAJkYGx7pgT0hHt7b8EB/AObON1tgH+7nc0BFNN1XXe10uWpKFAAjCDJur6UXl7IccIIgiDwAk8Bw4iT3e7fzQ7eMgCA+eASEmn1cDwej4ctpZ5OZHMc1i0tJmRzPB40Sj0dnd0uVdn3vAYEQtQC1teqbpq6qhy1rpu2rqq6HY7ita6b4RdNrWtN3ajfJTCKZcVrXWRJkhX1aX0tsjhrqlMaZ0VdaVmTJ0mSN9VxXVQa+frHAedh09QRuY+bKspbB/i0qVSAqKmirI0BQMyaq1PUGiveiQcenLbQGEGYrNuaAHjYtvWWZ9SyPmTtgRcEiNsBAN/X/008OLdCYzhuBHQOMM6t3gKoZXPIuhiEFy0v880vABNB4Na3ZgCAc2sGQBtnXZKcTteyi9Sy0F4EbnHPA6drBg+0WxmPgG4A3G4EUPR9d4tZrWzW9/8hFuTLa3JIDllZxnk/ANpXQJ9EaRxpJJ/yFEWRBj/mwIHT913fkyUu+wjIeQug9X2a9+nwLMdB3Hdd18cfRvl90mGd5qOcNN8AbPJ8DaDmeZTmESfyPEcGwMnyLHfuduKOM58Ux7EMyzAsO2GYcTrHldy8oXiOYZj341NPPfXU39BXaCN12J19/ogAAAAASUVORK5CYII=">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="application-name" content="Good Morning">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
 <script>
 /* =====================================================================
    SETTING: paste your Firebase Realtime Database address here.
@@ -153,12 +156,18 @@ table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:
 .scr.go{padding-bottom:1.4rem;-webkit-mask:linear-gradient(#000 calc(100% - 1.8rem),transparent);mask:linear-gradient(#000 calc(100% - 1.8rem),transparent)}
 @media (min-width:1700px){html{font-size:18px}}
 
+/* installed app: stay clear of notches and home bars */
+.top{padding-top:max(.55rem,env(safe-area-inset-top));padding-left:max(.75rem,env(safe-area-inset-left),min(1.6vw,2rem));padding-right:max(.75rem,env(safe-area-inset-right),min(1.6vw,2rem))}
+main{padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
+.modal{padding-top:max(env(safe-area-inset-top),clamp(0px,1.6vw,26px));padding-bottom:max(env(safe-area-inset-bottom),clamp(0px,1.6vw,26px))}
+.steps{margin:.6rem 0 0;padding-left:1.3rem}.steps li{margin:.45rem 0}
+
 </style>
 </head>
 <body>
 <svg class="pit" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA0DC" stop-opacity=".55"/><stop offset="1" stop-color="#0A4FA6" stop-opacity=".5"/></linearGradient></defs><g fill="url(#pg)" opacity=".55"><path d="M0 120h210l26 46h190l30 50h230l34 52h300l40-52h150l34-50h110l28-46h58v280H0z" opacity=".35"/><path d="M0 190h150l30 48h220l34 50h260l34 44h210l40-44h170l30-50h130l28-48h104v210H0z" opacity=".5"/><path d="M0 270h110l30 44h260l30 40h560l34-40h220l28-44h168v130H0z" opacity=".8"/></g></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-grow" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.3v.2"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7.5 15l4-5 3.5 3L20 7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4a8.2 8.2 0 1 0 10.3 10.3z"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
@@ -1082,6 +1091,39 @@ async function openScene(box, spec, o) {
     const page = el('div', { style: 'display:contents' }, el('div', { class: 'kpis', style: cards.length < 5 && innerWidth > 1100 ? 'grid-template-columns:1.18fr repeat(' + (cards.length - 1) + ',1fr)' : '' }, cards), el('div', { class: 'row over' + (tr.length < 2 ? ' two' : '') }, al, tr)); page.go = () => { after.forEach(f => f()); tr.forEach(c => c.start()); }; return page;
   }
 
+  /* ---------- install as an app ---------- */
+  const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let installPrompt = null, justInstalled = false;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+  addEventListener('appinstalled', () => { installPrompt = null; justInstalled = true; if (S.M) render({ still: true }); });
+  function installSteps() {
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (ios) return ['iPhone or iPad', ['Open this dashboard in Safari, using your full link.', 'Tap the Share button (the square with an arrow).', 'Choose Add to Home Screen, then Add.']];
+    if (/Android/.test(ua)) return ['Android', ['Open your full link in Chrome.', 'Open the three-dot menu.', 'Choose Install app, or Add to Home screen.']];
+    if (/Firefox/.test(ua)) return ['Firefox', /Windows/.test(ua) ? ['Select the web app button in the address bar.', 'If you do not see it, open your full link in Chrome or Edge instead.'] : ['Firefox cannot install apps on this computer.', 'Open your full link in Chrome or Edge, then use this button again.']];
+    if (/Edg\//.test(ua)) return ['Microsoft Edge', ['Open the three-dot menu.', 'Choose Apps, then Install this site as an app.']];
+    if (/Chrome|Chromium/.test(ua)) return ['Chrome', ['Select the install icon at the right of the address bar.', 'If there is none, open the three-dot menu, then Cast, save and share, then Install page as app.']];
+    if (/Macintosh/.test(ua)) return ['Safari on Mac', ['Open the File menu.', 'Choose Add to Dock, then Add.']];
+    return ['this browser', ['Open your full link in Chrome or Edge.', 'Choose Install app from the browser menu.']];
+  }
+  async function install() {
+    if (installPrompt) { const p = installPrompt; installPrompt = null; p.prompt(); try { await p.userChoice; } catch (_) { } return; }
+    const [where, steps] = installSteps();
+    openModal(el('div', { class: 'card pop' }, el('div', { class: 'hd' }, el('div', { class: 't' }, el('h2', {}, 'Install on ' + where)), iconBtn('close', 'Close', closeModal)), el('ol', { class: 'steps' }, steps.map(t => el('li', {}, t)))), null, 'Install as an app');
+  }
+
+  /* Chrome and Edge offer "Install" only when the manifest names a start address. Ours must include the person's own
+     key, which can never be written in a public file, so it is added here, on their device. Safari uses the plain file. */
+  let manifestDone = false;
+  async function ownManifest() {
+    if (manifestDone || !('onbeforeinstallprompt' in window)) return; manifestDone = true;
+    try {
+      const link = $('link[rel=manifest]'), url = link.href, m = await (await fetch(url)).json(), abs = x => new URL(x, url).href, page = location.href.split('#')[0];
+      m.id = page; m.start_url = page + '#k=' + S.key; m.scope = abs('./'); m.icons.forEach(i => { i.src = abs(i.src); });
+      link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(m));
+    } catch (e) { manifestDone = false; console.warn('Install details could not be prepared', e); }
+  }
+
   /* ---------- frame: top bar, tabs, notices ---------- */
   function steps() { return ['overview'].filter(() => !isCmp()).concat(tabsNow().map(k => k.id)); }
   function go(id) { S.kpi = id; render(); if (innerWidth <= 1100) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); }
@@ -1100,6 +1142,7 @@ async function openScene(box, spec, o) {
     }
     kids.push(seg('Period', [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['fy', 'F.Y.']], S.view, v => { S.view = v; }));
     kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': dark() ? 'Use the light theme' : 'Use the dark theme', title: dark() ? 'Light theme' : 'Dark theme', onclick: () => { document.documentElement.dataset.theme = dark() ? 'light' : 'dark'; store.set('gm.theme', dark() ? 'dark' : 'light'); $('#tc').content = dark() ? '#0A1A2E' : '#F6F9FD'; render({ still: true }); } }, icon(dark() ? 'sun' : 'moon')));
+    if (!installed() && !justInstalled) kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': 'Install as an app', title: 'Install as an app', onclick: install }, icon('install')));
     $('#tools').replaceChildren(...kids);
   }
   function tabs() {
@@ -1143,7 +1186,7 @@ async function openScene(box, spec, o) {
   const base = String(DATABASE_URL).trim().replace(/\/+$/, ''); let es = null, hiddenT = 0, retry = 0, busy = false, again = false;
   function gate(title, text, btn) { closeModal(); $('#gate').hidden = false; $('#gate').replaceChildren(el('img', { src: $('#logo').src, alt: 'AMPL' }), el('h1', {}, title), el('p', {}, text), btn ? el('button', { type: 'button', class: 'btn solid', onclick: () => { $('#gate').hidden = true; load(); } }, btn) : null); splashOff(); }
   function splashOff() { const s = $('#splash'); if (s) { s.classList.add('off'); setTimeout(() => s.remove(), 500); } }
-  const wrong = () => { S.M = null; store.del('gm.d.' + S.key.slice(0, 6)); stop(); gate('Please use the link given to you', 'This page opens only with a full link. If your link has stopped working, ask for a new one.'); };
+  const wrong = () => { S.M = null; if (store.get('gm.key') === S.key) store.del('gm.key'); store.del('gm.d.' + S.key.slice(0, 6)); stop(); gate('Please use the link given to you', 'This page opens only with a full link. If your link has stopped working, ask for a new one.'); };
   function accept(raw, fromStore) {
     const D = JSON.parse(raw.data), first = !S.M; S.version = raw.version; S.notice = raw.notice || ''; S.offline = !!fromStore; S.M = E.load(D);
     if (first) { let u = {}; try { u = JSON.parse(store.get('gm.ui.' + S.key.slice(0, 6)) || '{}'); } catch (_) { } if (['day', 'week', 'month', 'fy'].includes(u.view)) S.view = u.view; if (u.kpi) S.kpi = u.kpi; S.scope = S.M.master ? (u.scope === 'compare' || typeof u.scope === 'number' ? u.scope : 'all') : 0; }
@@ -1153,7 +1196,7 @@ async function openScene(box, spec, o) {
     if (busy) { again = true; return; } busy = true;
     try {
       const r = await fetch(base + '/view/' + S.key + '.json', { cache: 'no-store' }); if (r.status === 401 || r.status === 403) return wrong(); if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json(); if (!j || !j.data) return wrong(); accept(j); store.set('gm.d.' + S.key.slice(0, 6), JSON.stringify(j)); retry = 0; listen();
+      const j = await r.json(); if (!j || !j.data) return wrong(); accept(j); store.set('gm.d.' + S.key.slice(0, 6), JSON.stringify(j)); store.set('gm.key', S.key); ownManifest(); retry = 0; listen();
     } catch (e) {
       console.warn('Load failed', e); if (!S.M) { let old = null; try { old = JSON.parse(store.get('gm.d.' + S.key.slice(0, 6))); } catch (_) { } if (old && old.data) accept(old, true); else gate('The data could not be loaded', 'Check the internet connection and try again.', 'Try again'); } else if (!S.offline) { S.offline = true; render({ still: true }); }
       clearTimeout(retry); retry = setTimeout(load, 20000);
@@ -1174,6 +1217,9 @@ async function openScene(box, spec, o) {
   if (store.get('gm.theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; $('#tc').content = '#0A1A2E'; }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.M) placeSegs(); });
   S.key = (/[#&]k=([\w-]{32,})/.exec(location.hash) || [])[1] || '';
+  // Some systems start the installed app without the part after #. Only then, use the last key that worked here.
+  if (!S.key && installed() && !location.hash) S.key = store.get('gm.key') || '';
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline support is not available', e));
   if (!S.key) gate('Please use the link given to you', 'This page opens only with a full link.'); else if (/^PASTE_/.test(base) || !/^https?:/.test(base)) gate('Setup is not finished', 'Add the Firebase database address at the top of index.html.'); else load();
 })();
 

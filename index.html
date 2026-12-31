@@ -23,6 +23,10 @@
    It is the only thing you need to change in this file.
    ===================================================================== */
 const DATABASE_URL = 'https://dkpi-e6245-default-rtdb.asia-southeast1.firebasedatabase.app/';
+
+/* For "Ask your data": paste the Apps Script web app address (it ends in /exec) between the quotes.
+   Leave it empty to hide the chat button. Never put your OpenAI key in this file. */
+const CHAT_URL = 'https://script.google.com/macros/s/AKfycbwRws8TSoT1_FFxYW2dkYT04F2pQWsGcvyv312KqpdIUub29nlTobm9HJPkhu_l-Tnd/exec';
 /* ===================================================================== */
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
@@ -170,6 +174,16 @@ main{padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
 .intro.fly{background:transparent;transition:background-color .5s}
 .intro.fly video,.intro.fly .ihalo{opacity:0!important;transition:opacity .4s}
 .links{max-height:86vh;overflow:auto}.lk{display:grid;grid-template-columns:minmax(5rem,8rem) minmax(0,1fr) auto;gap:.5rem;align-items:center;margin:.45rem 0}.lk input{width:100%;font:inherit;font-size:.82rem;padding:.35rem .5rem;border-radius:.5rem;border:1px solid var(--muted);background:var(--surface);color:var(--ink)}.links>.btn{margin-top:.6rem}
+.ask{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:.4rem;height:3.2rem;padding:0 1.1rem;border-radius:2rem;color:#fff;font-weight:700;background:linear-gradient(180deg,var(--brand1),var(--brand2) 60%,var(--brand3));box-shadow:0 4px 0 var(--edge),0 12px 24px -8px rgba(0,30,70,.55)}
+.chat{position:fixed;right:1rem;bottom:1rem;z-index:60;width:min(26rem,calc(100vw - 2rem));height:min(36rem,calc(100dvh - 2rem));display:flex;flex-direction:column;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 60px -16px rgba(0,25,60,.5);overflow:hidden}
+.chat header{display:flex;align-items:center;gap:.5rem;padding:.6rem .7rem;border-bottom:3px solid var(--brand2)}.chat header h2{font-size:1rem;flex:1}
+.chat select,.chat input{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:.45rem .55rem}
+.msgs{flex:1;overflow:auto;padding:.7rem;display:flex;flex-direction:column;gap:.55rem;overscroll-behavior:contain}
+.msg{max-width:90%;padding:.55rem .75rem;border-radius:13px;white-space:pre-line;overflow-wrap:anywhere}.msg.me{align-self:flex-end;background:var(--brand2);color:#fff;text-align:left}.msg.bot{align-self:flex-start;background:var(--surface2);border:1px solid var(--line)}
+.msg small{display:block;margin-top:.35rem;color:var(--muted)}.msg .btn{margin-top:.4rem}
+.chat form{display:flex;gap:.45rem;padding:.6rem;border-top:1px solid var(--line)}.chat form input{flex:1;min-width:0;font-size:max(16px,1rem)}
+.btn.rec{color:#fff;background:#C2241B;border-color:transparent}
+@media (max-width:700px){.chat{right:0;bottom:0;width:100vw;height:88dvh;border-radius:16px 16px 0 0}.ask span{display:none}.ask{width:3.2rem;justify-content:center;padding:0}main{padding-bottom:5rem}}
 .ilogo{position:absolute;left:0;top:0;width:600px;aspect-ratio:1491/780;transform-origin:0 0;pointer-events:none;visibility:hidden}
 .ilogo img,.shine{position:absolute;inset:0;width:100%;height:100%}
 .ilogo .pt{transform-origin:36.3% 60.5%;opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.85))}
@@ -186,7 +200,7 @@ body.introing #logo{visibility:hidden}
 <body>
 <svg class="pit" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA0DC" stop-opacity=".55"/><stop offset="1" stop-color="#0A4FA6" stop-opacity=".5"/></linearGradient></defs><g fill="url(#pg)" opacity=".55"><path d="M0 120h210l26 46h190l30 50h230l34 52h300l40-52h150l34-50h110l28-46h58v280H0z" opacity=".35"/><path d="M0 190h150l30 48h220l34 50h260l34 44h210l40-44h170l30-50h130l28-48h104v210H0z" opacity=".5"/><path d="M0 270h110l30 44h260l30 40h560l34-40h220l28-44h168v130H0z" opacity=".8"/></g></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3.500-6.500zM11.500 13.500 20 4"/></symbol><symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-grow" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.3v.2"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7.5 15l4-5 3.5 3L20 7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4a8.2 8.2 0 1 0 10.3 10.3z"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
@@ -198,6 +212,8 @@ body.introing #logo{visibility:hidden}
 <header class="top"><div class="logo"><img id="logo" src="" alt="AMPL"></div><div class="ttl" id="ttl"></div><div class="tools" id="tools"></div></header>
 <nav class="tabs" id="tabs" aria-label="KPIs"></nav>
 <main id="main"></main>
+<button type="button" class="ask" id="ask" aria-label="Ask your data" title="Ask your data" hidden><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Ask</span></button>
+<section class="chat" id="chat" role="dialog" aria-label="Ask your data" hidden></section>
 <div id="tip" role="status"></div>
 <noscript>Please turn on JavaScript to see this dashboard.</noscript>
 <script>
@@ -1230,21 +1246,21 @@ async function openScene(box, spec, o) {
   let tilted = null; const untilt = () => { if (tilted) { tilted.classList.remove('on'); tilted.style.removeProperty('--rx'); tilted.style.removeProperty('--ry'); tilted = null; } };
   addEventListener('pointermove', e => { if (calm() || modal) return untilt(); const c = e.target.closest && e.target.closest('.tilt'); if (c !== tilted) untilt(); if (!c) return; tilted = c; const r = c.getBoundingClientRect(), k = +c.dataset.k || 2; c.classList.add('on'); c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 2 * k).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 2 * k).toFixed(2) + 'deg'); }, { passive: true });
   addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') untilt(); }); document.documentElement.addEventListener('pointerleave', untilt);
-  addEventListener('keydown', e => { if (e.key === 'Escape') return closeModal(); if (modal) { if (e.key === 'Tab') { const f = [...modal.m.querySelectorAll('button:not(:disabled),canvas[tabindex]')]; if (f.length) { const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } } return; } if (e.target.closest('select,.menu,canvas')) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeChat(); return closeModal(); } if (modal) { if (e.key === 'Tab') { const f = [...modal.m.querySelectorAll('button:not(:disabled),canvas[tabindex]')]; if (f.length) { const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } } return; } if (e.target.closest('input,.chat,select,.menu,canvas')) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
   let rz = 0, rw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { placeSegs(); if ((rw > 1100) !== (innerWidth > 1100) || (rw > 700) !== (innerWidth > 700)) { rw = innerWidth; if (S.M && !modal) render({ still: true }); } }, 160); });
 
   /* =====================================================================
      LIVE DATA
      ===================================================================== */
   const base = String(DATABASE_URL).trim().replace(/\/+$/, ''); let es = null, hiddenT = 0, retry = 0, busy = false, again = false;
-  function gate(title, text, btn) { closeModal(); $('#gate').hidden = false; $('#gate').replaceChildren(el('img', { src: $('#logo').src, alt: 'AMPL' }), el('h1', {}, title), el('p', {}, text), btn ? el('button', { type: 'button', class: 'btn solid', onclick: () => { $('#gate').hidden = true; load(); } }, btn) : null); splashOff(); }
+  function gate(title, text, btn) { closeModal(); closeChat(true); $('#ask').hidden = true; $('#gate').hidden = false; $('#gate').replaceChildren(el('img', { src: $('#logo').src, alt: 'AMPL' }), el('h1', {}, title), el('p', {}, text), btn ? el('button', { type: 'button', class: 'btn solid', onclick: () => { $('#gate').hidden = true; load(); } }, btn) : null); splashOff(); }
   function splashOff() { const s = $('#splash'); if (s) { s.classList.add('off'); setTimeout(() => s.remove(), 500); } }
   const wrong = () => { S.M = null; if (store.get('gm.key') === S.key) store.del('gm.key'); store.del('gm.d.' + S.key.slice(0, 6)); stop(); gate('Please use the link given to you', 'This page opens only with a full link. If your link has stopped working, ask for a new one.'); };
   const azSites = M => M.all.slice().sort((a, b) => M.sites[a].n.localeCompare(M.sites[b].n));
   function accept(raw, fromStore) {
     const D = JSON.parse(raw.data), first = !S.M; S.version = raw.version; S.notice = raw.notice || ''; S.offline = !!fromStore; S.M = E.load(D);
     if (first) { let u = {}; try { u = JSON.parse(store.get('gm.ui.' + S.key.slice(0, 6)) || '{}'); } catch (_) { } if (['day', 'week', 'month'].includes(u.view)) S.view = u.view; if (u.kpi) S.kpi = u.kpi; S.scope = S.M.master ? azSites(S.M)[0] : 0; }
-    $('#gate').hidden = true; if (modal) closeModal(); render({ still: !first }); splashOff();
+    $('#gate').hidden = true; if (modal) closeModal(); render({ still: !first }); splashOff(); $('#ask').hidden = !chatUrl || !$('#chat').hidden;
   }
   async function load() {
     if (busy) { again = true; return; } busy = true;
@@ -1336,6 +1352,69 @@ async function openScene(box, spec, o) {
     v.addEventListener('playing', () => { clearTimeout(slow); if (!raf) raf = requestAnimationFrame(frame); });
     v.muted = true; const p = v.play(); if (p) p.catch(skip);
   })();
+
+  /* ---------- ask your data: typed or spoken. The answer is calculated by the backend, never here or by the AI ---------- */
+  const chatUrl = typeof CHAT_URL === 'string' ? CHAT_URL.trim() : '';
+  const LANGS = [['en', 'English', 'en-IN'], ['hi', 'हिन्दी', 'hi-IN'], ['bn', 'বাংলা', 'bn-IN']];
+  const SORRY = { link: 'This link no longer works.', nokey: 'The OpenAI key has not been added yet.', limit: 'Today\'s question limit is reached. Please try again tomorrow.', server: 'Sorry, that did not work. Please try again.' };
+  let chatBuilt = false, rec = null, asking = false;
+  function closeChat(clear) {
+    const c = $('#chat'); if (rec) stopRec(true); c.hidden = true; if (window.speechSynthesis) speechSynthesis.cancel();
+    if (clear) { c.replaceChildren(); chatBuilt = false; } else if (chatUrl && S.M) $('#ask').hidden = false;
+  }
+  const post = async body => { const r = await fetch(chatUrl, { method: 'POST', body: JSON.stringify(Object.assign({ k: S.key }, body)) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+  function bubble(who, text, extra) { const m = el('div', { class: 'msg ' + who }, text, extra || null), box = $('#chat .msgs'); box.append(m); box.scrollTop = box.scrollHeight; return m; }
+  function speakBtn(text, lang) {
+    if (!window.speechSynthesis) return null;
+    return el('button', { type: 'button', class: 'btn sm', 'aria-label': 'Read the answer aloud', title: 'Read aloud', onclick: () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/[▲▼—]/g, ' ')); u.lang = lang === 'bn' ? 'bn-IN' : lang === 'hi' ? 'hi-IN' : 'en-IN'; speechSynthesis.speak(u); } }, icon('say'));
+  }
+  async function send(q) {
+    q = q.trim(); if (!q || asking) return; asking = true; const input = $('#chat input'); input.value = '';
+    bubble('me', q).addEventListener('click', () => { input.value = q; input.focus(); });      // tap your question to correct it
+    const wait = bubble('bot', '…');
+    try {
+      const j = await post({ q, site: typeof S.scope === 'number' ? S.M.sites[S.scope].n : '' });
+      if (j.error) wait.textContent = SORRY[j.error] || SORRY.server;
+      else wait.replaceChildren(j.answer, j.used ? el('small', {}, j.used) : '', el('br'), speakBtn(j.answer, j.lang) || '');
+    } catch (e) { console.warn(e); wait.textContent = navigator.onLine ? SORRY.server : 'No internet connection.'; }
+    asking = false; $('#chat .msgs').scrollTop = 1e9;
+  }
+  function stopRec(drop) { if (!rec) return; rec.drop = drop; clearTimeout(rec.timer); if (rec.r.state !== 'inactive') rec.r.stop(); }
+  async function mic(btn) {
+    if (rec) return stopRec(false);
+    if (asking) return;
+    if (!navigator.mediaDevices || !window.MediaRecorder) return bubble('bot', 'Voice is not available in this browser. Please type your question.');
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (_) { return bubble('bot', 'Please allow the microphone for this page, or type your question.'); }
+    if ($('#chat').hidden || rec) return stream.getTracks().forEach(t => t.stop());
+    const type = ['audio/webm', 'audio/mp4', 'audio/ogg'].find(t => MediaRecorder.isTypeSupported(t)), r = new MediaRecorder(stream, Object.assign({ audioBitsPerSecond: 32000 }, type ? { mimeType: type } : {})), parts = [], me = rec = { r, drop: false };
+    r.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+    r.onstop = () => {
+      stream.getTracks().forEach(t => t.stop()); btn.classList.remove('rec'); btn.setAttribute('aria-label', 'Speak your question'); if (rec === me) rec = null; if (me.drop || !parts.length) return;
+      const blob = new Blob(parts, { type: r.mimeType || type }), fr = new FileReader();
+      fr.onload = async () => {
+        const wait = bubble('bot', 'Listening…'); asking = true; let text = '', bad = '';
+        try { const j = await post({ audio: String(fr.result).split(',')[1], mime: blob.type, lang: $('#chat select').value }); text = j.text || ''; bad = j.error ? SORRY[j.error] || SORRY.server : text ? '' : 'I could not hear that. Please try again.'; }
+        catch (e) { console.warn(e); bad = SORRY.server; }
+        asking = false; if (bad) wait.textContent = bad; else { wait.remove(); send(text); }
+      };
+      fr.readAsDataURL(blob);
+    };
+    r.start(); btn.classList.add('rec'); btn.setAttribute('aria-label', 'Stop and send'); me.timer = setTimeout(() => stopRec(false), 20000);
+  }
+  function openChat() {
+    const c = $('#chat'); if (!chatUrl || !S.M) return; c.hidden = false; $('#ask').hidden = true;
+    if (!chatBuilt) {
+      chatBuilt = true;
+      const lang = el('select', { 'aria-label': 'Language you will speak', onchange: e => store.set('gm.lang', e.target.value) }, LANGS.map(([v, t]) => el('option', { value: v, selected: v === (store.get('gm.lang') || 'en') }, t)));
+      const input = el('input', { type: 'text', 'aria-label': 'Your question', placeholder: 'Ask about your data', maxlength: 300, autocomplete: 'off' });
+      const micB = el('button', { type: 'button', class: 'btn', 'aria-label': 'Speak your question', title: 'Tap to speak, tap again to send', onclick: e => mic(e.currentTarget) }, icon('mic'));
+      c.replaceChildren(el('header', {}, el('h2', {}, 'Ask your data'), lang, iconBtn('close', 'Close', () => closeChat())), el('div', { class: 'msgs', 'aria-live': 'polite' }),
+        el('form', { onsubmit: e => { e.preventDefault(); send(input.value); } }, micB, input, el('button', { type: 'submit', class: 'btn solid', 'aria-label': 'Send' }, icon('send'))));
+      bubble('bot', 'Ask in English, Hindi, Hinglish or Bengali. For speaking, first choose the language above.\nExample: coal produced this month');
+    }
+    if (matchMedia('(pointer: fine)').matches) $('#chat input').focus();
+  }
+  $('#ask').addEventListener('click', openChat);
 
   S.key = (/[#&]k=([\w-]{32,})/.exec(location.hash) || [])[1] || '';
   // Some systems start the installed app without the part after #. Only then, use the last key that worked here.

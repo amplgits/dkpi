@@ -193,6 +193,20 @@ main{padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
 .pinform{display:flex;gap:.4rem;margin-top:.45rem}.chat form.pinform{padding:0;border:0}.pinform input{width:8rem;flex:1}
 .btn.rec{color:#fff;background:#C2241B;border-color:transparent}
 @media (max-width:700px){.chat{right:0;bottom:0;width:100vw;height:88dvh;border-radius:16px 16px 0 0}.ask span{display:none}.ask{width:3.2rem;justify-content:center;padding:0}main{padding-bottom:5rem}}
+.p24{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:.8rem;padding:0 .2rem 4.5rem 0}.p24>div>h2{font-size:1.25rem}.p24 .chips{margin:.5rem 0}.p24>section,.p24>div{flex:none}
+.g24{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,34rem),1fr));gap:.8rem;align-items:start}.c24{padding:.8rem 1rem}
+.leg24{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.5rem;font-size:.85rem}.leg24 span{display:flex;align-items:center;gap:.35rem}.leg24 i{width:.8rem;height:.8rem;border-radius:3px}
+.bars24{margin-top:.5rem}.h24{display:flex;align-items:center;gap:.6rem;margin:.55rem 0}.h24 .lb{width:5.2rem;flex:none;text-align:right;font-size:.82rem;font-weight:600}
+.br24{flex:1;min-width:0;display:flex;height:2.1rem;border-radius:8px;overflow:hidden;background:var(--surface2);box-shadow:0 3px 8px -4px rgba(0,30,70,.45)}
+.br24 i{container-type:inline-size;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%,rgba(0,0,0,.12)),var(--c);border-right:1.5px solid var(--surface)}
+.br24 i span{font:700 .78rem var(--body);font-style:normal;color:#fff;white-space:nowrap}@container (max-width:2.3rem){.br24 i span{display:none}}
+.h24.tot{border-top:1px solid var(--line);padding-top:.55rem}.h24.scale{margin:0}.h24.scale>div{flex:1;display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+.wide24{width:min(70rem,100%);max-height:100%;overflow:auto}
+.btn.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.repform{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.repform input{width:8rem}
+.modal>.card.report{display:block;overflow:auto;max-width:62rem;margin:0 auto;padding:1rem clamp(.9rem,3vw,2.2rem) 2rem;line-height:1.5;user-select:text}
+.report h1{font-size:1.5rem}.report h2{font-size:1.15rem;margin:1.3rem 0 .4rem;border-bottom:2px solid var(--brand2);padding-bottom:.2rem}.report h3{font-size:.98rem;margin:1rem 0 .3rem}.report ul{padding-left:1.2rem;margin:.4rem 0}.report .tw{overflow-x:auto}.report table{width:100%;font-size:.84rem}.report td{vertical-align:top}.report .txt th,.report .txt td{text-align:left;white-space:normal}
+@media print{body.reporting>:not(.modal){display:none!important}body.reporting,body.reporting .modal,html{position:static!important;height:auto!important;overflow:visible!important;background:#fff!important}body.reporting .modal{display:block;padding:0;backdrop-filter:none}.modal>.card.report{overflow:visible;max-width:none;box-shadow:none;border:0;padding:0;color:#000;background:#fff}.noprint{display:none!important}.report .tw{overflow:visible}.report table{font-size:8.5pt}.report tr{break-inside:avoid}.report h2,.report h3{break-after:avoid}}
 .ilogo{position:absolute;left:0;top:0;width:600px;aspect-ratio:1491/780;transform-origin:0 0;pointer-events:none;visibility:hidden}
 .ilogo img,.shine{position:absolute;inset:0;width:100%;height:100%}
 .ilogo .pt{transform-origin:36.3% 60.5%;opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.85))}
@@ -209,7 +223,7 @@ body.introing #logo{visibility:hidden}
 <body>
 <svg class="pit" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA0DC" stop-opacity=".55"/><stop offset="1" stop-color="#0A4FA6" stop-opacity=".5"/></linearGradient></defs><g fill="url(#pg)" opacity=".55"><path d="M0 120h210l26 46h190l30 50h230l34 52h300l40-52h150l34-50h110l28-46h58v280H0z" opacity=".35"/><path d="M0 190h150l30 48h220l34 50h260l34 44h210l40-44h170l30-50h130l28-48h104v210H0z" opacity=".5"/><path d="M0 270h110l30 44h260l30 40h560l34-40h220l28-44h168v130H0z" opacity=".8"/></g></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3.500-6.500zM11.500 13.500 20 4"/></symbol><symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3.500-6.500zM11.500 13.500 20 4"/></symbol><symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-grow" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.3v.2"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7.5 15l4-5 3.5 3L20 7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4a8.2 8.2 0 1 0 10.3 10.3z"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
@@ -1177,9 +1191,38 @@ async function openScene(box, spec, o) {
 
   /* ---------- pages ---------- */
   function pageKpi(id) {
-    if (id === 'rank') return pageRank(); const f = filters(id), B = build(id); let card; const get = () => card && card.chart;
+    if (id === 'rank') return pageRank(); if (id === 'split') return pageHours(); const f = filters(id), B = build(id); let card; const get = () => card && card.chart;
     card = chartCard(B, { filters: f }); const side = [listCard(B, get)].filter(Boolean);
     const page = el('div', { class: 'row kpage' + (side.length ? '' : ' solo'), style: side.length ? '' : 'grid-template-columns:minmax(0,1fr)' }, card, side.length ? el('div', { class: 'rail' }, side) : null); page.go = () => card.start(); return page;
+  }
+  /* ---------- 24 hours: one bar per period (or per site), each bar = 24 hours, a card per excavator model ---------- */
+  const PART_COL = ['#1E8A3C', '#8B0A0A', '#B98500', '#DE5A0E', '#5C6B8C', '#8E3FB0'];
+  function pageHours() {
+    const M = S.M, id = 'split', cmp = isCmp(), st = cmp ? M.all : scopeSites(id), ax = E.axis(M, id, S.view, S.fy, st, true), models = mainModels(id);
+    if (!models.includes(S.model)) S.model = '';
+    const rows = ax.kind === 'years' ? ax.years.map(y => ({ label: 'F.Y. ' + y, long: 'F.Y. ' + y, in: r => E.fyOf(r.mo) === y })) : ax.list.map(p => ({ label: p.ax + (p.part ? ' (so far)' : ''), long: p.long, in: p.in }));
+    const card = model => {
+      const data = [];
+      const addRow = (label, long, R, total) => { const v = E.PARTS.map(p => E.calc(M, id, R, { model, part: p[0] }).v); if (v.some(x => x != null)) data.push({ label, long, v: v.map(x => x || 0), total }); };
+      if (cmp) cmpEnts(id).forEach(e => { const R = E.rows(M, id, ax.grain, e.s); addRow(e.name, e.name + ', ' + E.rangeName(M, ax), R.filter(r => rows.some(p => p.in(r)))); });
+      else { const R = E.rows(M, id, ax.grain, st); rows.forEach(p => addRow(p.label, p.long, R.filter(p.in))); if (ax.kind !== 'years' && data.length > 1) addRow('Total', E.rangeName(M, ax), R.filter(r => rows.some(p => p.in(r))), true); }
+      if (!data.length) return null;
+      const bar = d => { const sum = Math.max(24, d.v.reduce((a, b) => a + b, 0)); return el('div', { class: 'h24' + (d.total ? ' tot' : '') }, el('span', { class: 'lb' }, d.label), el('div', { class: 'br24' }, d.v.map((v, i) => { if (v <= 0) return null; const tip = e => showTip(el('div', {}, el('h4', {}, d.long), el('div', { class: 'l' }, el('span', { class: 'k', style: 'background:' + PART_COL[i] }), el('span', {}, E.PARTS[i][1]), el('b', {}, E.fmt(v, 2) + ' h'))), e.currentTarget, e.offsetX, e.offsetY); return el('i', { style: 'width:' + (v / sum * 100).toFixed(3) + '%;--c:' + PART_COL[i], 'aria-label': E.PARTS[i][1] + ' ' + E.fmt(v, 2) + ' hours', onpointermove: tip, onpointerdown: tip, onpointerleave: () => showTip(null) }, el('span', {}, E.fmt(v, 2))); }))); };
+      const bars = () => el('div', { class: 'bars24' }, data.map(bar), el('div', { class: 'h24 scale', 'aria-hidden': 'true' }, el('span', { class: 'lb' }), el('div', {}, [0, 25, 50, 75, 100].map(x => el('span', {}, x + '%')))));
+      const table = () => el('div', { class: 'scr' }, dataTable({ head: [cmp ? 'Site' : 'Period'].concat(E.PARTS.map(p => p[1] + ', h')), rows: data.map(d => [d.long].concat(d.v.map(v => E.fmt(v, 2)))) }));
+      const body = el('div', {}, bars()); let asTable = false;
+      return el('section', { class: 'card c24', 'aria-label': model }, el('div', { class: 'hd' }, el('div', { class: 't' }, el('h2', {}, model)), el('div', { class: 'bs' },
+        iconBtn('grow', 'Open full screen', () => openModal(el('div', { class: 'card pop wide24' }, el('div', { class: 'hd' }, el('div', { class: 't' }, el('h2', {}, scopeName() + ', ' + model)), iconBtn('close', 'Close', closeModal)), legend24(), bars()), null, model)),
+        iconBtn('info', 'How this is calculated', () => about({ k: E.K.split })),
+        iconBtn('table', 'Show the figures', () => { asTable = !asTable; body.replaceChildren(asTable ? table() : bars()); }))), body);
+    };
+    const legend24 = () => el('div', { class: 'leg24' }, E.PARTS.map((p, i) => el('span', {}, el('i', { style: 'background:' + PART_COL[i] }), p[1])));
+    const cards = (S.model ? [S.model] : models).map(card).filter(Boolean);
+    const out = []; if (models.length > 1) out.push(choice('Excavator model', [['', 'All main excavators']].concat(models.map(x => [x, x])), S.model, v => S.model = v));
+    if (S.view === 'month') { const y = E.fyList(M, id, st); if (y.length > 1) out.push(choice('Financial year', y.map(x => [x, 'F.Y. ' + x]), y.includes(S.fy) ? S.fy : y[y.length - 1], v => S.fy = v)); }
+    const page = el('div', { class: 'p24' }, el('div', {}, el('h2', {}, scopeName() + ': 24-hour breakup per excavator'), el('p', { class: 'mut' }, 'Hours a day. Each bar is 24 hours (100%).'), out.length ? el('div', { class: 'chips' }, out) : null, legend24()),
+      cards.length ? el('div', { class: 'g24' }, cards) : el('section', { class: 'card pop' }, el('p', {}, 'No data for this selection.')));
+    page.go = () => { }; return page;
   }
   function pageRank() {
     const M = S.M, k = E.K.rank, st = scopeSites('rank'), all = M.plants.filter(r => st.includes(r.s) && r.o > 0), models = [...new Set(all.map(r => r.m))].sort((a, b) => all.filter(r => r.m === b).length - all.filter(r => r.m === a).length); if (!models.includes(S.model)) S.model = '';
@@ -1309,6 +1352,8 @@ async function openScene(box, spec, o) {
     kids.push(seg('Period', [['day', 'Day'], ['week', 'Week'], ['month', 'Month']], S.view, v => { S.view = v; }));
     kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': dark() ? 'Use the light theme' : 'Use the dark theme', title: dark() ? 'Light theme' : 'Dark theme', onclick: () => { document.documentElement.dataset.theme = dark() ? 'light' : 'dark'; store.set('gm.theme', dark() ? 'dark' : 'light'); $('#tc').content = dark() ? '#0A1A2E' : '#F6F9FD'; render({ still: true }); } }, icon(dark() ? 'sun' : 'moon')));
     if (M.master && isAll()) kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': 'Site links', title: 'Copy the site links', onclick: siteLinks }, icon('link'), el('span', { class: 'wd' }, 'Site links')));
+    kids.push(el('button', { type: 'button', class: 'btn', id: 'refresh', 'aria-label': 'Refresh the data', title: 'Refresh the data', onclick: refresh }, icon('refresh')));
+    if (M.master && chatUrl) kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': 'AI report', title: 'Make an AI report', onclick: reportDialog }, icon('report'), el('span', { class: 'wd' }, 'AI report')));
     if (!installed() && !justInstalled) kids.push(el('button', { type: 'button', class: 'btn', 'aria-label': 'Install as an app', title: 'Install as an app', onclick: install }, icon('install')));
     $('#tools').replaceChildren(...kids);
   }
@@ -1358,8 +1403,49 @@ async function openScene(box, spec, o) {
   function accept(raw, fromStore) {
     const D = JSON.parse(raw.data), first = !S.M; S.version = raw.version; S.notice = raw.notice || ''; S.offline = !!fromStore; S.M = E.load(D);
     if (first) { let u = {}; try { u = JSON.parse(store.get('gm.ui.' + S.key.slice(0, 6)) || '{}'); } catch (_) { } if (['day', 'week', 'month'].includes(u.view)) S.view = u.view; if (u.kpi) S.kpi = u.kpi; S.scope = S.M.master ? azSites(S.M)[0] : 0; }
-    $('#gate').hidden = true; if (modal) closeModal(); render({ still: !first }); splashOff(); $('#ask').hidden = !chatAllowed() || !$('#chat').hidden;
+    $('#gate').hidden = true; if (modal && !modal.keep) closeModal(); render({ still: !first }); splashOff(); $('#ask').hidden = !chatAllowed() || !$('#chat').hidden;
   }
+  async function refresh() {
+    const b = $('#refresh'); if (!b || b.disabled) return; b.disabled = true; b.classList.add('spin');
+    try { if (navigator.serviceWorker) { const r = await navigator.serviceWorker.getRegistration(); if (r) r.update().catch(() => { }); } } catch (_) { }
+    S.offline = false; await load(); const now = $('#refresh'); if (now) { now.disabled = false; now.classList.remove('spin'); }
+    if (S.M) flash(S.offline || !navigator.onLine ? 'No internet connection' : 'Data is up to date');
+  }
+
+  /* ---------- AI report: the backend calculates the tables, the AI writes the analysis ---------- */
+  let lastReport = null;
+  function reportDialog() {
+    const M = S.M, names = azSites(M).map(i => M.sites[i].n), now = typeof S.scope === 'number' ? M.sites[S.scope].n : 'ALL';
+    const site = el('select', { class: 'sel', 'aria-label': 'Site for the report' }, [['ALL', 'All sites']].concat(names.map(n => [n, n])).map(([v, t]) => el('option', { value: v, selected: v === now }, t)));
+    const pin = el('input', { class: 'sel', type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: 20, 'aria-label': 'PIN', placeholder: 'PIN' }), note = el('p', { class: 'mut', role: 'status' }, '');
+    const go = el('button', { type: 'submit', class: 'btn solid' }, 'Make report');
+    const form = el('form', { class: 'repform', onsubmit: async e => {
+      e.preventDefault(); if (!pin.value.trim() || go.disabled) return; go.disabled = true; note.textContent = 'Preparing the report. This can take a minute or two. Please keep this open.';
+      let j; try { j = await post({ report: site.value, pin: pin.value }); } catch (err) { console.warn(err); j = { error: 'unreached' }; }
+      pin.value = ''; go.disabled = false;
+      if (!j.analysis) { note.textContent = j.error === 'unreached' ? 'No answer came back. Please try again.' : j.error === 'replimit' ? 'Today\'s report limit is reached.' : sorry(j); return; }
+      lastReport = j; if (form.isConnected) showReport(j);
+    } }, site, pin, go);
+    openModal(el('div', { class: 'card pop' }, el('div', { class: 'hd' }, el('div', { class: 't' }, el('h2', {}, 'AI report')), iconBtn('close', 'Close', closeModal)),
+      el('p', {}, 'A full report written by AI in the role of a senior coal mining engineer. The calculated figures of the chosen site are sent to OpenAI.'), form, note,
+      lastReport ? el('button', { type: 'button', class: 'btn sm', onclick: () => showReport(lastReport) }, 'Open the last report (' + lastReport.site + ')') : null), null, 'AI report');
+    modal.keep = true;
+  }
+  function showReport(j) {
+    const a = j.analysis, list = L => L && L.length ? el('ul', {}, L.map(x => el('li', {}, x))) : null;
+    const doc = el('div', { class: 'card report' },
+      el('div', { class: 'hd noprint' }, el('div', { class: 't' }), el('button', { type: 'button', class: 'btn solid', onclick: () => print() }, 'Print or save as PDF'), iconBtn('close', 'Close', closeModal)),
+      el('h1', {}, j.site + ': performance report'), el('p', { class: 'mut' }, 'Data up to ' + j.upTo + '. Analysis written by AI; please confirm important points at site.'),
+      j.check && j.check.length ? el('p', { class: 'note' }, 'Check these numbers in the text against the tables: ' + j.check.join(', ')) : null,
+      el('h2', {}, 'Summary'), el('p', {}, a.summary),
+      a.sections.map(s => [el('h2', {}, s.heading), el('p', {}, s.text), list(s.points)]),
+      el('h2', {}, 'Action plan'), el('div', { class: 'tw txt' }, dataTable({ head: ['Priority', 'Action', 'Why', 'Who', 'When'], rows: a.actions.map(x => [x.priority, x.action, x.reason, x.who, x.when]) })),
+      a.risks.length ? [el('h2', {}, 'Risks'), list(a.risks)] : null,
+      a.data_gaps.length ? [el('h2', {}, 'What this report cannot tell'), list(a.data_gaps)] : null,
+      el('h2', {}, 'Figures used'), j.tables.map(t => [el('h3', {}, t.title), el('div', { class: /attention/.test(t.title) ? 'tw txt' : 'tw' }, dataTable(t))]));
+    openModal(doc, () => document.body.classList.remove('reporting'), 'Report'); modal.keep = true; document.body.classList.add('reporting');
+  }
+
   async function load() {
     if (busy) { again = true; return; } busy = true;
     try {

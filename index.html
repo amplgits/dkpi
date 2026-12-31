@@ -93,15 +93,23 @@ main{flex:1;min-height:0;padding:.2rem clamp(.8rem,1.6vw,2rem) .9rem;display:fle
 .note{display:flex;align-items:center;gap:.6rem;padding:.5rem .85rem;border-radius:11px;background:var(--warnbg);color:var(--ink);font-size:.93rem;flex:none}.note svg{color:var(--warn)}.note b{font-weight:600}.note .btn{margin-left:auto}
 .card{position:relative;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--lift);min-width:0;min-height:0}
 .tilt{transform:perspective(1500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.2,.8,.3,1);will-change:transform}.tilt.on{transition:transform .08s linear}
-.kpis{display:grid;grid-template-columns:1.18fr repeat(4,1fr);gap:.8rem;flex:0 0 auto}
-.kpi{padding:.85rem 1rem 0;text-align:left;display:flex;flex-direction:column;overflow:hidden;width:100%}
-.kpi h3{font-size:.93rem;font-weight:600;letter-spacing:-.005em}.kpi .big{font:700 1.95rem/1.1 var(--head);letter-spacing:-.03em;margin:.35rem 0 .1rem;white-space:nowrap}.kpi .big small{font:600 .86rem var(--body);color:var(--muted);letter-spacing:0;margin-left:.3rem}
-.kpi .sub{font-size:.86rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi .sub b{color:var(--ink);font-weight:600}
-.kpi .sp{height:clamp(44px,8.4vh,120px);margin:.35rem -1rem 0;position:relative}.kpi:active{transform:perspective(1500px) translateY(3px)}
-.kpi.hero{color:#fff;background:linear-gradient(160deg,var(--acc1) 0%,var(--acc) 46%,var(--acc3) 100%);border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 3px 0 rgba(0,20,50,.55),0 22px 36px -18px rgba(0,40,100,.65)}
-.kpi.hero .sub,.kpi.hero .sub b,.kpi.hero .big small{color:rgba(255,255,255,.92)}
 .tag{display:inline-flex;align-items:center;gap:.3rem;font-weight:600;font-size:.84rem;padding:.1rem .5rem;border-radius:7px;white-space:nowrap}.tag.good{color:var(--good);background:var(--goodbg)}.tag.bad{color:var(--bad);background:var(--badbg)}.tag.warn{color:var(--warn);background:var(--warnbg)}.tag.flat{color:var(--muted);background:var(--surface2)}
 .hero .tag{background:rgba(255,255,255,.94)}.hero .tag.good{color:#0B7A43}.hero .tag.bad{color:#C2241B}.hero .tag.flat{color:#4F647E}
+/* overview cards */
+.ov{flex:1;min-height:0;display:grid;grid-template-columns:minmax(16rem,20rem) minmax(0,1fr);gap:.8rem}
+.ov>.al{min-height:0;height:100%}
+.ovg{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:1rem;padding:0 .3rem 4.5rem 0;scrollbar-width:thin}
+.ovg h2{font-size:1.05rem;margin:0 0 .5rem}
+.kcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:.7rem}
+.kc{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:.8rem .95rem .7rem;width:100%}.kc:hover{border-color:var(--acc)}
+.kc h3{font-size:.95rem;font-weight:600}
+.kc .big{font:700 1.75rem/1.15 var(--head);letter-spacing:-.02em;margin:.3rem 0 .15rem;overflow-wrap:anywhere}.kc .big small{font:600 .85rem var(--body);color:var(--muted);letter-spacing:0;margin-left:.35rem}
+.kc .when{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;font-size:.86rem;color:var(--muted)}
+.kc dl{margin:.55rem 0 0}.kc dl>div{display:flex;justify-content:space-between;gap:.8rem;padding:.25rem 0;border-top:1px solid var(--line);font-size:.86rem}.kc dt{color:var(--muted)}.kc dd{margin:0;font-weight:600;text-align:right}.kc dd.gd{color:var(--good)}.kc dd.bd{color:var(--bad)}
+.kc p{margin:auto 0 0;padding-top:.55rem;font-size:.8rem;line-height:1.35;color:var(--muted)}
+/* compare sites: everything flat, no shadows */
+.plain2d main .card,.plain2d main .chip,.plain2d main .btn,.plain2d main select.sel{box-shadow:none}.plain2d main .ch{perspective:none}
+.plain2d .br i{background:var(--c);box-shadow:none;border-radius:2px}.plain2d .br i::before,.plain2d .br i::after{display:none}
 .row{display:grid;gap:.8rem;flex:1;min-height:0}
 .over{grid-template-columns:minmax(17rem,.82fr) 1fr 1fr}.over.two{grid-template-columns:minmax(17rem,.7fr) 1.4fr}
 .al{padding:.85rem .4rem .5rem 1rem;display:flex;flex-direction:column}.al h2{font-size:1.05rem;margin-bottom:.5rem;display:flex;gap:.5rem;align-items:baseline}.al h2 small{font:500 .84rem var(--body);color:var(--muted);letter-spacing:0}
@@ -114,7 +122,7 @@ main{flex:1;min-height:0;padding:.2rem clamp(.8rem,1.6vw,2rem) .9rem;display:fle
 .hd.sm h2{font-size:1.05rem}
 .meta{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin-top:.35rem;align-items:center}
 .say{margin:.4rem 0 .1rem;font-size:1rem;max-width:80ch;flex:none}.say b{font-weight:600}
-.plot{flex:1;position:relative;min-height:0}canvas.rb{position:absolute;inset:0;touch-action:pan-y;cursor:crosshair;display:block;border-radius:10px}.sp canvas.rb{cursor:inherit;pointer-events:none}
+.plot{flex:1;position:relative;min-height:0}.plot.scrollx,.scrollx{overflow-x:auto;overflow-y:hidden}.scrollx canvas.rb{touch-action:pan-x pan-y}canvas.rb{position:absolute;inset:0;touch-action:pan-y;cursor:crosshair;display:block;border-radius:10px}.sp canvas.rb{cursor:inherit;pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:.45rem;height:2rem;padding:0 .75rem;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.9rem;white-space:nowrap;box-shadow:0 2px 0 var(--line);transition:transform .08s}.chip:active{transform:translateY(2px);box-shadow:none}.chip[aria-pressed=false]{opacity:.5;text-decoration:line-through}
 .chip.lg{height:1.75rem;box-shadow:none;border-color:transparent;background:var(--surface2);font-weight:500;padding:0 .6rem}
@@ -147,7 +155,7 @@ table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:
 @media (min-width:1101px) and (max-height:640px){body{overflow:auto;height:auto;min-height:100dvh}main{min-height:560px}}
 @media (max-width:1100px){
   body{height:auto;min-height:100dvh;overflow:auto;display:block}.top{flex-wrap:wrap}.tabs{position:sticky;top:0;margin-top:3px;background:linear-gradient(180deg,#EDF3FA,rgba(237,243,250,.94));padding-bottom:.35rem;z-index:20}[data-theme=dark] .tabs{background:rgba(11,29,51,.97)}
-  .kpis{grid-template-columns:repeat(2,1fr)}.kpi.hero{grid-column:1/-1}.over,.over.two,.kpage{grid-template-columns:minmax(0,1fr)}.ch{height:max(400px,56vh)}.over .ch{height:320px}.al ul{max-height:21rem}.scr{max-height:none}.kpi .sp{height:52px}
+  .over,.over.two,.kpage{grid-template-columns:minmax(0,1fr)}.ov{display:flex;flex-direction:column;flex:none}.ov>.al{height:auto}.ovg{overflow:visible}.ch{height:max(400px,56vh)}.over .ch{height:320px}.al ul{max-height:21rem}.scr{max-height:none}.kpi .sp{height:52px}
 }
 @media (max-width:700px){
   .top{gap:.55rem;padding:.55rem .75rem}.logo{height:2.5rem}.ttl h1{font-size:1rem}.tools{flex-wrap:wrap;flex:1 1 100%;order:3;gap:.5rem}.tools .seg{flex:1}.tools .seg button{flex:1;padding:0 .2rem}.pick{flex:1 1 100%}.pick>.btn{width:100%}.menu{left:0;right:0;width:auto}
@@ -548,7 +556,7 @@ const Ribbon = (function () {
       f.lo = tk[0]; f.hi = tk[tk.length - 1]; if (S.pct && !S.zero && f.hi < top) f.hi = top;
       f.tk = tk;
       const tw = mini ? 0 : Math.max(...tk.map(v => cx.measureText(S.axis(v)).width));
-      f.dx = mini ? 7 : clamp(W * .02, 10, 26); f.dy = mini ? -5 : -clamp(H * .032, 7, 18); const many = S.stacked ? 0 : clamp((S.series.length - 2) / 6, 0, 1); f.dx *= 1 - many * .55; f.dy *= 1 - many * .55;
+      f.dx = mini ? 7 : clamp(W * .02, 10, 26); f.dy = mini ? -5 : -clamp(H * .032, 7, 18); const many = S.stacked ? 0 : clamp((S.series.length - 2) / 6, 0, 1); f.dx *= 1 - many * .55; f.dy *= 1 - many * .55; if (S.flat) f.dx = f.dy = 0;   // flat = plain 2D: no depth, wall or shadow
       f.ends = !mini && S.series.length > 1 && W >= 620;
       let rp = mini ? 6 : 14;
       if (f.ends) { cx.font = '600 ' + fs + 'px ' + FONT; rp = Math.min(W * .27, Math.max(...S.series.map(s => cx.measureText(s.name).width + cx.measureText('  ' + S.fmt(lastOf(s.vals))).width)) + fs * 1.9); }
@@ -562,11 +570,16 @@ const Ribbon = (function () {
         if (f.pitch < wl + 2) { f.lm = f.pitch * 2 >= wl + 3 ? 1 : 2; foot = f.lm === 1 ? fs + f.lf * 2.2 : fs + wl; }
       }
       f.y1 = H - (mini ? 5 : foot);
+      // every value written: upright when the days are close together, with room kept above the top line
+      if (S.showAll && !mini) {
+        f.vf = clamp(fs * .86, 9, 14); cx.font = '600 ' + f.vf + 'px ' + FONT; const vw = Math.max(0, ...S.series.flatMap(s => s.vals.map(v => v == null ? 0 : cx.measureText(S.fmt(v)).width))); cx.font = '500 ' + fs + 'px ' + FONT;
+        f.up = f.pitch < vw + 6; f.vw = vw; f.y0 += f.up ? vw * .9 : f.vf * 1.6;
+      }
       if (mini) f.pitch = n > 1 ? (f.x1 - f.x0 - 8) / (n - 1) : 0;
       f.X = i => n > 1 ? f.x0 + inX + i * f.pitch : (f.x0 + f.x1) / 2;
       f.Y = v => f.y1 - (v - f.lo) / (f.hi - f.lo) * (f.y1 - f.y0);
-      f.lw = mini ? 3.2 : S.series.length > 1 ? clamp(fs * .3, 3.2, 5) : clamp(fs * .42, 4.4, 7.5);
-      f.r = mini ? 0 : S.series.length > 1 ? clamp(Math.min(fs * .36, f.pitch * .2), 2.6, 6) : clamp(Math.min(fs * .5, f.pitch * .27), 3, 9);
+      f.lw = S.flat ? 2.4 : mini ? 3.2 : S.series.length > 1 ? clamp(fs * .3, 3.2, 5) : clamp(fs * .42, 4.4, 7.5);
+      f.r = mini ? 0 : S.flat ? 2.8 : S.series.length > 1 ? clamp(Math.min(fs * .36, f.pitch * .2), 2.6, 6) : clamp(Math.min(fs * .5, f.pitch * .27), 3, 9);
       const per = clamp(Math.round(f.pitch / 5), 3, 14);
       f.lines = S.stacked ? stack(f, per) : S.series.map(s => { const P = s.vals.map((v, i) => v == null ? null : [f.X(i), f.Y(v)]); return { P, segs: pieces(P).map(q => curve(q, per)) }; });
       return f;
@@ -585,7 +598,7 @@ const Ribbon = (function () {
     function drawBack() {
       dirtyBack = false; back.width = cv.width; back.height = cv.height; const c = bx, f = L, S = spec, mini = opt.mini; c.setTransform(R, 0, 0, R, 0, 0); c.clearRect(0, 0, W, H);
       const path = a => { c.beginPath(); a.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); };
-      if (!mini) {
+      if (!mini && !S.flat) {
         // back wall and floor
         let g = c.createLinearGradient(0, f.y0 + f.dy, 0, f.y1 + f.dy); g.addColorStop(0, rgbaVar(T.wall, 0)); g.addColorStop(1, rgbaVar(T.wall, 1));
         path([[f.x0 + f.dx, f.y0 + f.dy], [f.x1 + f.dx, f.y0 + f.dy], [f.x1 + f.dx, f.y1 + f.dy], [f.x0 + f.dx, f.y1 + f.dy]]); c.closePath(); c.fillStyle = g; c.fill();
@@ -594,6 +607,8 @@ const Ribbon = (function () {
         // floor grid runs back in depth
         c.strokeStyle = T.grid; c.lineWidth = 1; const st = Math.max(1, Math.ceil(14 / Math.max(1, f.pitch)));
         for (let i = 0; i < f.n; i += st) { const x = f.X(i); c.beginPath(); c.moveTo(x, f.y1); c.lineTo(x + f.dx, f.y1 + f.dy); c.stroke(); }
+      }
+      if (!mini) {
         // value lines on the front plane, at the true height
         c.textBaseline = 'middle'; c.textAlign = 'right'; c.font = '500 ' + f.fs + 'px ' + FONT;
         f.tk.forEach(v => { const y = Math.round(f.Y(v)) + .5; if (y < f.y0 - 2) return; c.strokeStyle = T.grid; c.beginPath(); c.moveTo(f.x0, y); c.lineTo(f.x1, y); c.stroke(); c.fillStyle = T.muted; c.fillText(S.axis(v), f.x0 - f.fs * .55, y); });
@@ -606,6 +621,7 @@ const Ribbon = (function () {
           else c.fillText(S.labels[i].ax, x, H - f.fs * .55 - (f.lm === 1 && (f.n - 1 - i) % 2 === 0 ? f.lf * 1.15 : 0));
         }
       }
+      if (S.flat) return;
       // soft shadow of the ribbon on the wall and floor (drawn off-canvas, only its shadow lands here)
       c.save(); c.shadowColor = T.dark ? 'rgba(0,0,0,.55)' : 'rgba(9,40,84,.30)'; c.shadowBlur = (mini ? 5 : 13) * R; const off = 4000; c.shadowOffsetX = (off + f.dx * 1.15) * R; c.shadowOffsetY = (mini ? 4 : 11) * R;
       c.lineCap = c.lineJoin = 'round'; c.lineWidth = f.lw * (S.series.length > 3 ? .7 : 1.1); c.strokeStyle = '#000'; c.globalAlpha = S.series.length > 3 ? .45 : .85;
@@ -617,6 +633,7 @@ const Ribbon = (function () {
 
     /* ---------- one ribbon ---------- */
     function face(q, col, dx, dy, a) {
+      if (spec.flat) return;
       for (let i = 0; i < q.length - 1; i++) {
         const A = q[i], B = q[i + 1], s = (B[1] - A[1]) / Math.max(.01, B[0] - A[0]), under = s < dy / dx;
         const k = clamp(s * .42, -.3, .4);
@@ -627,6 +644,7 @@ const Ribbon = (function () {
     function trace(q) { cx.beginPath(); q.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); }
     function ball(x, y, r, col, open, a) {
       cx.save(); cx.globalAlpha = a == null ? 1 : a;
+      if (spec.flat) { cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fillStyle = open ? T.card : col; cx.fill(); cx.lineWidth = 1.4; cx.strokeStyle = open ? col : T.card; cx.stroke(); cx.restore(); return; }
       const g = cx.createRadialGradient(x - r * .35, y - r * .42, r * .08, x, y, r);
       g.addColorStop(0, '#ffffff'); g.addColorStop(.28, mix(col, '#ffffff', .45)); g.addColorStop(.72, col); g.addColorStop(1, mix(col, '#000000', .38));
       cx.beginPath(); cx.arc(x, y, r + 1.2, 0, 6.2832); cx.fillStyle = T.card; cx.fill();
@@ -656,10 +674,11 @@ const Ribbon = (function () {
           if (!multi && S.zero) l.segs.forEach(q => { if (q.length < 2) return; const g = cx.createLinearGradient(0, Math.min(...q.map(p => p[1])), 0, f.y1); g.addColorStop(0, rgba(col, T.dark ? .42 : .30)); g.addColorStop(1, rgba(col, .02)); trace(q); cx.lineTo(q[q.length - 1][0], f.y1); cx.lineTo(q[0][0], f.y1); cx.closePath(); cx.fillStyle = g; cx.fill(); });
           l.segs.forEach(q => {
             if (q.length < 2) return; face(q, col, dx, dy, multi ? a * (S.series.length > 4 && focus !== k ? .5 : .85) : 1);
-            const g = cx.createLinearGradient(q[0][0], 0, q[q.length - 1][0], 0); g.addColorStop(0, mix(col, '#ffffff', .18)); g.addColorStop(.5, col); g.addColorStop(1, mix(col, '#000000', .14));
+            let g = col; if (!S.flat) { g = cx.createLinearGradient(q[0][0], 0, q[q.length - 1][0], 0); g.addColorStop(0, mix(col, '#ffffff', .18)); g.addColorStop(.5, col); g.addColorStop(1, mix(col, '#000000', .14)); }
             const un = S.zero && !S.pct && S.labels.length < 15 && S.labels[S.labels.length - 1].part && l.P[S.labels.length - 1] && q === l.segs[l.segs.length - 1] && q.length > 2, cut = un ? q.findIndex(p => p[0] >= f.X(S.labels.length - 2) - .1) : 0;
             if (un) { cx.save(); cx.setLineDash([1, f.lw * 1.9]); trace(q.slice(cut)); cx.lineWidth = f.lw; cx.strokeStyle = g; cx.stroke(); cx.restore(); if (cut < 1) return; q = q.slice(0, cut + 1); }
             trace(q); cx.lineWidth = f.lw; cx.strokeStyle = g; cx.stroke();
+            if (S.flat) return;
             cx.save(); cx.translate(0, -f.lw * .22); trace(q); cx.lineWidth = Math.max(1, f.lw * .24); cx.strokeStyle = 'rgba(255,255,255,.62)'; cx.stroke(); cx.restore();
           });
           if (!mini) l.P.forEach((p, i) => { if (!p || i === idx) return; const lone = !l.P[i - 1] && !l.P[i + 1]; if (multi && f.pitch < 15 && !lone && !S.allX) return; ball(p[0], p[1], S.allX ? Math.max(1.8, Math.min(f.r, f.pitch * .28)) : f.r, col, S.labels[i].part, a); });
@@ -670,7 +689,7 @@ const Ribbon = (function () {
       if (mini) { const l = f.lines[0]; const i = lastIdx(spec.series[0].vals); if (i >= 0 && prog > .95 && l.P[i]) ball(l.P[i][0], l.P[i][1], 4, spec.series[0].color); return; }
       const placed = [];
       if (S.target) drawTarget(placed);
-      if (prog > .85) { cx.globalAlpha = clamp((prog - .85) / .15, 0, 1); if (f.ends) endLabels(focus); else if (!multi) valueLabels(placed); cx.globalAlpha = 1; }
+      if (prog > .85) { cx.globalAlpha = clamp((prog - .85) / .15, 0, 1); if (S.showAll && !mini) allValues(focus); if (f.ends) endLabels(focus); else if (!multi && !S.showAll) valueLabels(placed); cx.globalAlpha = 1; }
       if (idx >= 0) marker(focus);
     }
     function lastIdx(a) { for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return i; return -1; }
@@ -685,6 +704,7 @@ const Ribbon = (function () {
       const pts = f.lines.flatMap(l => l.segs.flat()), at = X => { const p = q.flat(); let m = p[0]; p.forEach(z => { if (Math.abs(z[0] - X) < Math.abs(m[0] - X)) m = z; }); return m[1]; };
       let x = f.x0 + 3, y = a[1] - h - 3, best = Infinity;
       for (let k = 0; k <= 10; k++) for (const up of [true, false]) { const X = f.x0 + 3 + (f.x1 - f.x0 - w - 6) * k / 10, ty = at(X + w / 2), Y = up ? ty - h - 4 : ty + 5; if (Y < 1 || Y + h > f.y1 - 2) continue; const n = pts.filter(p => p[0] > X - 4 && p[0] < X + w + 4 && p[1] + 4 > Y && p[1] + f.dy - 3 < Y + h).length + k * .02 + (up ? 0 : .1); if (n < best) { best = n; x = X; y = Y; } }
+      if (spec.showAll) { x = f.x1 - w; y = 1; }           // every point is labelled, so the tag stays above the graph
       cx.fillStyle = T.card; cx.globalAlpha = .9; rr(x, y, w, h, h / 2); cx.fill(); cx.globalAlpha = 1; cx.strokeStyle = T.target; cx.lineWidth = 1.2; cx.stroke(); cx.fillStyle = T.ink; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText(txt, x + f.fs / 2, y + h / 2 + .5);
       placed.push([x, y, x + w, y + h]);
     }
@@ -709,6 +729,24 @@ const Ribbon = (function () {
         }
       });
     }
+    // comparing few sites: each point carries its value in the colour of its line; labels of one day are stacked so none overlap
+    function allValues(focus) {
+      const f = L, S = spec, h = f.up ? null : f.vf * 1.2;
+      cx.font = '600 ' + f.vf + 'px ' + FONT; cx.lineJoin = 'round'; cx.textBaseline = 'middle';
+      for (let i = 0; i < f.n; i++) {
+        const col = S.series.map((s, k) => { const p = f.lines[k].P[i]; if (!p) return null; const t = S.fmt(s.vals[i]); return { k, x: p[0], y: p[1], t, c: s.color, len: f.up ? cx.measureText(t).width : h }; }).filter(Boolean).sort((a, b) => b.y - a.y);
+        let floor = f.y1 - 2;
+        col.forEach(o => { o.bottom = Math.min(floor, o.y - f.r - 3); floor = o.bottom - o.len - 3; });
+        let ceil = 1;                                    // nothing may leave the top of the graph
+        for (let j = col.length - 1; j >= 0; j--) { const o = col[j]; o.bottom = Math.max(o.bottom, ceil + o.len); ceil = o.bottom + 3; }
+        col.forEach(o => {
+          cx.globalAlpha = focus >= 0 && focus !== o.k ? .2 : 1; cx.save();
+          if (f.up) { cx.translate(o.x, o.bottom); cx.rotate(-Math.PI / 2); cx.textAlign = 'left'; } else { cx.translate(clamp(o.x, f.vw / 2 + 1, W - f.vw / 2 - 1), o.bottom - o.len / 2); cx.textAlign = 'center'; }
+          cx.lineWidth = 3; cx.strokeStyle = T.card; cx.strokeText(o.t, 0, 0); cx.fillStyle = mix(o.c, T.dark ? '#ffffff' : '#000000', .3); cx.fillText(o.t, 0, 0); cx.restore();
+        });
+      }
+      cx.globalAlpha = 1;
+    }
     function endLabels(focus) {
       const f = L, S = spec, items = S.series.map((s, k) => { const i = lastIdx(s.vals); if (i < 0) return null; let y = f.lines[k].P[i][1]; if (S.stacked) y = (y + (k ? f.lines[k - 1].P[i][1] : f.y1)) / 2; return { k, y, x: f.lines[k].P[i][0], v: s.vals[i] }; }).filter(Boolean).sort((a, b) => a.y - b.y);
       const gap = Math.min(f.fs * 1.35, (H - f.fs * 2) / Math.max(1, items.length)); items.forEach((o, i) => { o.ty = i ? Math.max(o.y, items[i - 1].ty + gap) : Math.max(o.y, f.fs); });
@@ -724,7 +762,7 @@ const Ribbon = (function () {
       const f = L, S = spec, x = f.X(idx), g = cx.createLinearGradient(0, f.y0 + f.dy, 0, f.y1); g.addColorStop(0, rgba(tHex(), 0)); g.addColorStop(.4, rgba(tHex(), .55)); g.addColorStop(1, rgba(tHex(), .2)); cx.fillStyle = g; cx.fillRect(x - 1, f.y0 + f.dy, 2, f.y1 - f.y0 - f.dy);
       S.series.forEach((s, k) => {
         const p = f.lines[k].P[idx]; if (!p) { if (S.fore && S.fore[idx] != null && k === 0) ball(x, f.Y(S.fore[idx]), f.r + 2, s.color, true); return; }
-        const main = S.series.length === 1 || focus === k, up = main ? lift * f.fs * .95 : lift * 2, r = S.stacked ? f.fs * .32 : f.r * (1 + lift * (main ? .55 : .25)), a = focus >= 0 && focus !== k ? .35 : 1;
+        const main = S.series.length === 1 || focus === k, up = S.flat ? 0 : main ? lift * f.fs * .95 : lift * 2, r = S.stacked ? f.fs * .32 : f.r * (1 + lift * (main ? .55 : .25)), a = focus >= 0 && focus !== k ? .35 : 1;
         if (up > 3) { cx.strokeStyle = rgba(s.color, .55); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(p[0], p[1] - up); cx.stroke(); cx.fillStyle = s.color; cx.beginPath(); cx.ellipse(p[0], p[1], r * .7, r * .3, 0, 0, 6.2832); cx.fill(); }
         ball(p[0], p[1] - up, r, s.color, S.labels[idx].part && !S.stacked, a);
       });
@@ -959,6 +997,8 @@ async function openScene(box, spec, o) {
     const mx = Math.max(0, ...B.series.flatMap(s => s.vals.map(v => v || 0))), af = axisFmt(mx, k); B.axNote = af.n;
     const stacked = id === 'split' && !ents;
     B.spec = { allX: ax.kind === 'day', labels: ax.list.map(p => ({ ax: p.ax, long: p.long, part: p.part })), series: B.series, zero: !!k.zero, pct: !!k.pct, stacked, max: 24, target: B.target, axis: stacked ? v => v + ' h' : af.f, fmt: v => stacked ? E.fmt(v, 1) : (k.add && mx >= 1e5 && B.multi) ? af.f(v) : E.show(id, v, P), aria: k.name + '. ' + (B.read ? B.read.text : '') };
+    B.spec.flat = isCmp() && !o.sites;
+    B.spec.showAll = B.spec.flat && B.series.length < 4;                  // 2 or 3 sites compared: write every value
     B.tip = i => tipFor(B, i);
     B.table = tableFor(B, P);
     return B;
@@ -976,9 +1016,10 @@ async function openScene(box, spec, o) {
     L.forEach(x => B.series.push({ name: x.n, color: x.c, vals: cmp ? x.p.act.map((v, i) => v == null ? x.p.fore[i] : v) : x.p.act, tot: { v: x.p.fin, n: x.p.fin, d: 0, t: null }, p: x.p, ent: x.ent, res: [] }));
     const mx = Math.max(...L.map(x => x.p.fin)), af = axisFmt(mx, B.k); B.axNote = af.n; B.points = 9;
     B.read = { text: cmp ? 'Expected totals for ' + E.monLong(M.month) + ' if each site keeps its present pace.' : E.fmt(p.sofar) + ' ' + unit + ' in ' + p.days + ' reported days. At this pace the month will end near ' + E.fmt(p.fin) + ' ' + unit + '.' };
-    B.spec = { allX: true, labels: Array.from({ length: end }, (_, i) => ({ ax: String(i + 1), long: (i + 1) + ' ' + E.monLong(M.month) + (i + 1 > p.lastD ? ' (expected)' : ''), part: cmp && i + 1 > p.lastD })), series: B.series, zero: true, axis: af.f, fmt: v => cmp ? af.f(v) : E.fmt(v), fore: cmp ? null : p.fore, aria: B.read.text };
+    B.spec = { allX: true, labels: Array.from({ length: end }, (_, i) => ({ ax: String(i + 1), long: (i + 1) + ' ' + E.monLong(M.month) + (i + 1 > p.lastD ? ' (expected)' : ''), part: cmp && i + 1 > p.lastD })), series: B.series, zero: true, axis: af.f, fmt: v => cmp ? af.f(v) : E.fmt(v), fore: cmp ? null : p.fore, aria: B.read.text, flat: cmp };
     B.tip = i => { const d = B.spec.labels[i]; return el('div', {}, el('h4', {}, d.long), cmp ? B.series.slice().sort((a, b) => (b.vals[i] || 0) - (a.vals[i] || 0)).map(s => tipRow(s, E.fmt(s.vals[i]))) : [el('div', { class: 'v' }, E.fmt(p.act[i] != null ? p.act[i] : p.fore[i]) + ' ', el('span', { style: 'font-size:.7em' }, unit)), el('p', {}, p.act[i] != null ? 'Total since the 1st' : 'Expected total at the present pace')]); };
     B.table = { head: ['Date'].concat(B.series.map(s => s.name + ', ' + unit)), rows: B.spec.labels.map((l, i) => [l.long].concat(B.series.map(s => E.fmt(s.vals[i] != null ? s.vals[i] : cmp ? null : p.fore[i])))) };
+    B.spec.showAll = !!cmp && B.series.length < 4;
     B.p = p; return B;
   }
 
@@ -1011,9 +1052,15 @@ async function openScene(box, spec, o) {
   }
 
   /* ---------- chart card ---------- */
+  // with every value written a narrow screen needs a wider graph, which scrolls sideways
+  function roomFor(box, B) {
+    if (!B.spec.showAll) return box;
+    const wide = el('div', { style: 'position:relative;height:100%;min-width:' + (B.spec.labels.length * 22 + 80) + 'px' });
+    box.classList.add('scrollx'); box.append(wide); return wide;
+  }
   function mount(box, B, o) {
     o = o || {}; const st = { hi: -1 };
-    const c = Ribbon.Chart(box, B.spec, { calm, few: o.few, still: o.still || calm(), onHi: h => { st.hi = h; if (o.onHi) o.onHi(h); }, tip: (i, h, host, x, y) => { if (i < 0) return showTip(null); showTip(B.project ? B.tip(i) : tipFor(B, i, h), host, x, y); } });
+    const c = Ribbon.Chart(roomFor(box, B), B.spec, { calm, few: o.few, still: o.still || calm(), onHi: h => { st.hi = h; if (o.onHi) o.onHi(h); }, tip: (i, h, host, x, y) => { if (i < 0) return showTip(null); showTip(B.project ? B.tip(i) : tipFor(B, i, h), host, x, y); } });
     S.charts.push(c); return c;
   }
   
@@ -1024,11 +1071,11 @@ async function openScene(box, spec, o) {
   const iconBtn = (n, label, fn, cls) => el('button', { type: 'button', class: 'btn sm ' + (cls || ''), 'aria-label': label, title: label, onclick: fn }, icon(n));
   function chartCard(B, o) {
     o = o || {}; const plot = el('div', { class: 'plot' }), flip = el('div', { class: 'flip' }), turn = () => { flip.classList.toggle('over180'); showTip(null); };
-    const front = el('div', { class: 'fr' }, head(B, o.small, null, [B.empty ? null : iconBtn('grow', 'Open full screen and 3D', () => zoom(B)), iconBtn('info', 'How this is calculated', () => about(B)), B.empty ? null : iconBtn('table', 'Show the figures', turn)]), o.filters, legend(B, () => chart), plot);
+    const front = el('div', { class: 'fr' }, head(B, o.small, null, [B.empty ? null : iconBtn('grow', B.spec.flat ? 'Open full screen' : 'Open full screen and 3D', () => zoom(B)), iconBtn('info', 'How this is calculated', () => about(B)), B.empty ? null : iconBtn('table', 'Show the figures', turn)]), o.filters, legend(B, () => chart), plot);
     const t = B.table || { head: [], rows: [] };
     const back = el('div', { class: 'bk' }, el('div', { class: 'hd sm' }, el('div', { class: 't' }, el('h2', {}, B.title || B.k.name)), el('div', { class: 'bs' }, iconBtn('chart', 'Back to the chart', turn))), el('div', { class: 'scr' }, dataTable(t)));
     flip.append(front, back); let chart = null;
-    const card = el('section', { class: 'card ch tilt' + (B.multi ? ' long' : ''), 'data-k': '.9', 'aria-label': B.k.name }, flip);
+    const card = el('section', { class: 'card ch' + (isCmp() ? '' : ' tilt') + (B.multi ? ' long' : ''), 'data-k': '.9', 'aria-label': B.k.name }, flip);
     card.start = () => { if (B.empty) plot.append(el('div', { class: 'one', style: 'height:100%' }, el('p', {}, 'No data for this selection.'))); else if (B.points < 2) plot.append(oneNumber(B)); else chart = mount(plot, B, { onHi: o.onHi, few: o.small }); card.chart = chart; };
     return card;
   }
@@ -1053,8 +1100,8 @@ async function openScene(box, spec, o) {
   function about(B) { openModal(el('div', { class: 'card pop' }, el('div', { class: 'hd' }, el('div', { class: 't' }, el('h2', {}, B.k.name)), iconBtn('close', 'Close', closeModal)), el('p', {}, B.k.what), el('p', {}, el('b', {}, 'How it is calculated. '), B.k.how), B.k.add || B.k.special ? null : el('p', {}, 'For a week, a month, a year or several sites, the figures are added first and divided once. Percentages are never averaged.'), el('p', { class: 'mut' }, 'Gaps in a line mean that no data was reported.')), null, B.k.name); }
   function zoom(B) {
     const plot = el('div', { class: 'plot' }); let c = null, sc = null, is3d = false, on = true;
-    const b3 = el('button', { type: 'button', class: 'btn solid', 'aria-pressed': 'false', onclick: () => set(!is3d) }, icon('cube'), el('span', {}, '3D')), can3d = B.points >= 2;
-    const flat = () => { c = Ribbon.Chart(plot, B.spec, { calm, still: calm(), tip: (i, h, host, x, y) => i < 0 ? showTip(null) : showTip(B.project ? B.tip(i) : tipFor(B, i, h), host, x, y) }); };
+    const b3 = el('button', { type: 'button', class: 'btn solid', 'aria-pressed': 'false', onclick: () => set(!is3d) }, icon('cube'), el('span', {}, '3D')), can3d = B.points >= 2 && !(B.spec && B.spec.flat);
+    const flat = () => { c = Ribbon.Chart(roomFor(plot, B), B.spec, { calm, still: calm(), tip: (i, h, host, x, y) => i < 0 ? showTip(null) : showTip(B.project ? B.tip(i) : tipFor(B, i, h), host, x, y) }); };
     async function set(v) {
       showTip(null); is3d = v; b3.setAttribute('aria-pressed', v); b3.lastChild.textContent = v ? 'Flat view' : '3D'; if (c) { c.destroy(); c = null; } if (sc) { sc.destroy(); sc = null; } plot.replaceChildren();
       if (!v) return flat(); const wait = el('div', { class: 'one', style: 'height:100%' }, el('p', {}, 'Opening the 3D view')); plot.append(wait);
@@ -1062,7 +1109,7 @@ async function openScene(box, spec, o) {
       catch (e) { console.warn(e); if (!on || !is3d) return; is3d = false; b3.lastChild.textContent = '3D'; b3.disabled = true; b3.title = 'The 3D view is not available on this device'; plot.replaceChildren(); flat(); }
     }
     openModal(el('div', { class: 'card' }, head(B, false, B.range ? el('span', { class: 'tag flat' }, scopeName(B.id) + ', ' + B.range) : null, [can3d ? b3 : null, el('button', { type: 'button', class: 'btn', 'aria-label': 'Close', onclick: closeModal }, icon('close'))]), legend(B, () => c, true), plot), () => { on = false; if (c) c.destroy(); if (sc) sc.destroy(); }, B.k.name);
-    if (can3d) flat(); else plot.append(oneNumber(B));
+    if (B.points >= 2) flat(); else plot.append(oneNumber(B));
   }
 
   /* ---------- one link for each site. Only the master link's data carries them. ---------- */
@@ -1080,10 +1127,10 @@ async function openScene(box, spec, o) {
   }
 
   /* ---------- side panel ---------- */
-  function spark(vals, color, small) {
+  function spark(vals, color, small, plain) {
     const s = document.createElementNS(NS, 'svg'), W = 74, H = 24, v = vals.filter(x => x != null); s.setAttribute('viewBox', '0 0 74 24'); s.setAttribute('class', 'spk'); if (small) { s.style.width = '3rem'; s.setAttribute('preserveAspectRatio', 'none'); } s.setAttribute('aria-hidden', 'true'); if (v.length < 2) return s;
     const lo = Math.min(...v), hi = Math.max(...v), d = Ribbon.pieces(vals.map((y, i) => y == null ? null : [2 + i * (W - 8) / Math.max(1, vals.length - 1), H - 4 - (y - lo) / ((hi - lo) || 1) * (H - 9)])).map(q => 'M' + q.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')).join('');
-    [['3', Ribbon.mix(color, '#000000', .35), 'translate(3 -2)'], ['2.2', color, '']].forEach(([w, c, t]) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', c); p.setAttribute('stroke-width', w); p.setAttribute('stroke-linejoin', 'round'); p.setAttribute('stroke-linecap', 'round'); if (t) p.setAttribute('transform', t); s.append(p); }); return s;
+    (plain ? [['1.8', color, '']] : [['3', Ribbon.mix(color, '#000000', .35), 'translate(3 -2)'], ['2.2', color, '']]).forEach(([w, c, t]) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', c); p.setAttribute('stroke-width', w); p.setAttribute('stroke-linejoin', 'round'); p.setAttribute('stroke-linecap', 'round'); if (t) p.setAttribute('transform', t); s.append(p); }); return s;
   }
   function listCard(B, chartOf) {
     const M = S.M, id = B.id, P = opt(); let title = '', L = [], open = null, val = 'Total';
@@ -1110,7 +1157,7 @@ async function openScene(box, spec, o) {
     const goal = !B.project && L.some(x => x.tot.t != null), dir = B.k.dir || 1, stacked = id === 'split' && !isAll() && !isCmp();
     if (!stacked && B.ax.kind !== 'years') L.sort((a, b) => goal && a.tot.t && b.tot.t ? a.tot.v / a.tot.t - b.tot.v / b.tot.t : id === 'idle' || B.k.add || B.project ? b.tot.v - a.tot.v : (a.tot.v - b.tot.v) * dir);
     const isIdle = id === 'idle' && !isAll() && !isCmp(), mxv = Math.max(...L.map(x => x.tot.v)), noSpark = innerWidth < 380, tight = goal && !B.k.pct;
-    const rowsOut = L.map(x => { const g = goal ? gapText(id, x.tot) : null, act = open && x.e ? () => open(x.e) : null; return el('tr', { tabindex: act ? 0 : null, onclick: act, onkeydown: act ? ev => { if (ev.key === 'Enter') act(); } : null, onpointerenter: x.i != null ? () => chartOf() && chartOf().focus(x.i) : null, onpointerleave: x.i != null ? () => chartOf() && chartOf().focus(null) : null }, el('td', {}, el('span', { class: 'nm' }, el('span', { class: 'dot', style: 'background:' + x.color }), x.name)), noSpark ? null : el('td', { style: 'width:' + (tight ? 3.4 : 5) + 'rem' }, isIdle ? el('div', { class: 'br go' }, el('i', { style: '--c:' + x.color + ';height:.8rem' + (x.tot.v ? '' : ';display:none') + ';width:' + Math.max(3, x.tot.v / mxv * 62) + 'px' })) : spark(x.vals, x.color, tight)), el('td', {}, el('b', {}, x.plain ? E.fmt(x.tot.v) : B.project ? E.fmt(x.tot.v) : E.show(id, x.tot.v, P))), goal && id !== 'target' && id !== 'disp' ? el('td', {}, x.tot.t != null ? E.show(id, x.tot.t) : '–') : null, goal ? el('td', { class: g ? g.ok ? 'gd' : 'bd' : '' }, g ? (x.tot.v >= x.tot.t ? '+' : '−') + (B.k.pct ? E.fmt(Math.abs(x.tot.v - x.tot.t), 1) : E.fmt(Math.abs(x.tot.v / x.tot.t - 1) * 100) + '%') : '–') : null); });
+    const rowsOut = L.map(x => { const g = goal ? gapText(id, x.tot) : null, act = open && x.e ? () => open(x.e) : null; return el('tr', { tabindex: act ? 0 : null, onclick: act, onkeydown: act ? ev => { if (ev.key === 'Enter') act(); } : null, onpointerenter: x.i != null ? () => chartOf() && chartOf().focus(x.i) : null, onpointerleave: x.i != null ? () => chartOf() && chartOf().focus(null) : null }, el('td', {}, el('span', { class: 'nm' }, el('span', { class: 'dot', style: 'background:' + x.color }), x.name)), noSpark ? null : el('td', { style: 'width:' + (tight ? 3.4 : 5) + 'rem' }, isIdle ? el('div', { class: 'br go' }, el('i', { style: '--c:' + x.color + ';height:.8rem' + (x.tot.v ? '' : ';display:none') + ';width:' + Math.max(3, x.tot.v / mxv * 62) + 'px' })) : spark(x.vals, x.color, tight, isCmp())), el('td', {}, el('b', {}, x.plain ? E.fmt(x.tot.v) : B.project ? E.fmt(x.tot.v) : E.show(id, x.tot.v, P))), goal && id !== 'target' && id !== 'disp' ? el('td', {}, x.tot.t != null ? E.show(id, x.tot.t) : '–') : null, goal ? el('td', { class: g ? g.ok ? 'gd' : 'bd' : '' }, g ? (x.tot.v >= x.tot.t ? '+' : '−') + (B.k.pct ? E.fmt(Math.abs(x.tot.v - x.tot.t), 1) : E.fmt(Math.abs(x.tot.v / x.tot.t - 1) * 100) + '%') : '–') : null); });
     return el('section', { class: 'card list' }, el('h3', {}, title), el('div', { class: 'scr' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, B.project ? '' : B.range), noSpark ? null : el('th', {}), el('th', {}, B.k.pct ? 'Value' : B.project ? B.unit : val === 'Trips' ? 'Trips' : { 'm³ per hour': 'm³/hr', 'km per litre': 'km/l', 'litres per m³': 'l/m³', 'm³ per tonne': 'm³/t' }[B.unit] || B.unit), goal && id !== 'target' && id !== 'disp' ? el('th', {}, 'Target') : null, goal ? el('th', {}, B.k.pct ? 'Gap, pts' : 'Gap') : null)), el('tbody', {}, rowsOut))));
   }
 
@@ -1145,19 +1192,69 @@ async function openScene(box, spec, o) {
     flip.append(el('div', { class: 'fr' }, head(B, false, null, [iconBtn('info', 'How this is calculated', () => about(B)), iconBtn('table', 'Show the figures', turn)]), el('div', { class: 'chips', style: 'margin:.35rem 0 .1rem' }, models.length > 1 ? choice('Excavator model', models.map(m => [m, m]), model, v => S.model = v) : null, choice('Period', ms.slice().reverse().map(m => [m, E.monLong(m)]), at, v => S.rankAt = v)), list), el('div', { class: 'bk' }, el('div', { class: 'hd sm' }, el('div', { class: 't' }, el('h2', {}, k.name + ', ' + when)), el('div', { class: 'bs' }, iconBtn('chart', 'Back to the chart', turn))), el('div', { class: 'scr' }, dataTable(B.table))));
     const p = el('div', { class: 'row' }, el('section', { class: 'card ch long' }, flip)); p.go = () => { }; return p;
   }
+  /* ---------- overview: one plain card for every KPI, no graphs ---------- */
+  const SHORT = { lost: 'Avoidable lost hours' };
+  function kpiCard(id, st) {
+    const M = S.M, k = E.K[id], P = opt(), day = S.view !== 'month', u = E.unit(id, P), unitText = k.pct ? '' : u, rows = [];
+    const fact = (label, value, cls) => rows.push([label, value, cls]);
+    const card = (big, small, when, tag, note) => el('button', { type: 'button', class: 'card kc', 'data-id': id, onclick: () => go(id), 'aria-label': k.name + ', open details' },
+      el('h3', {}, SHORT[id] || k.name), el('div', { class: 'big' }, big, small ? el('small', {}, small) : null), el('div', { class: 'when' }, el('span', {}, when), tag || null),
+      rows.length ? el('dl', {}, rows.map(r => el('div', {}, el('dt', {}, r[0]), el('dd', { class: r[2] || '' }, r[1])))) : null, el('p', {}, note || k.what));
+    const none = () => card('No data', '', 'Nothing reported for this view', null);
+
+    if (id === 'project') {
+      const p = E.project(M, st, 'vol'); if (!p) return none(); const coal = E.project(M, st, 'te'), ob = E.project(M, st, 'ob');
+      fact('Done in ' + p.days + ' reported days', E.fmt(p.sofar) + ' m³');
+      if (coal && coal.sofar > 0) fact('Coal expected', E.fmt(coal.fin) + ' tonnes');
+      if (ob && ob.sofar > 0) fact('Overburden expected', E.fmt(ob.fin) + ' m³');
+      return card(E.fmt(p.fin), 'm³', 'Expected by the end of ' + E.monLong(p.mo), null);
+    }
+    if (id === 'rank') {
+      const all = M.plants.filter(r => st.includes(r.s) && r.o > 0); if (!all.length) return none();
+      const mo = all.reduce((z, r) => r.mo > z ? r.mo : z, ''), by = new Map();
+      all.filter(r => r.mo === mo).forEach(r => { const q = r.s + '|' + r.p + '|' + r.m, o = by.get(q) || { s: r.s, p: r.p, m: r.m, v: 0, o: 0 }; o.v += r.v; o.o += r.o; by.set(q, o); });
+      const L = [...by.values()], count = m => L.filter(o => o.m === m).length, model = [...new Set(L.map(o => o.m))].sort((a, b) => count(b) - count(a))[0];
+      const R = L.filter(o => o.m === model).sort((a, b) => b.v / b.o - a.v / a.o), who = o => o.p + (isAll() ? ' (' + M.sites[o.s].n + ')' : '') + ', ' + E.fmt(o.v / o.o, 1);
+      if (R.length > 1) fact('Weakest', who(R[R.length - 1]), 'bd'); fact('Machines compared', String(R.length));
+      return card(R[0].p, E.fmt(R[0].v / R[0].o, 1) + ' m³ an hour', 'Best ' + model + (isAll() ? ' at ' + M.sites[R[0].s].n : '') + ', ' + E.monLong(mo), null);
+    }
+
+    const dax = E.axis(M, id, S.view, S.fy, st, true), extra = id === 'split' ? { part: 'hmr' } : {}, base = Object.assign({}, P, extra);
+    const L = E.line(M, id, dax, st, base), r = E.reading(M, id, dax, L, base); if (!r) return none();
+    const when = dax.list[r.i], now = r.now; let tag = null;
+    if (r.d != null) { const flat = !r.d, t = flat ? 'No change' : k.pct ? E.fmt(Math.abs(r.d), 1) + ' pts' : r.b.v ? E.fmt(Math.abs(r.d / (when.part ? r.b.v / dax.list[r.j].days : r.b.v)) * 100) + '%' : E.fmt(Math.abs(r.d), k.dp); tag = el('span', { class: 'tag ' + (flat ? 'flat' : r.tone > 0 ? 'good' : 'bad') }, flat ? null : icon(r.d > 0 ? 'up' : 'down'), t); }
+    const whenText = when.short + (when.part ? ' so far' : '');
+    const show = v => E.show(id, v, P) + (unitText ? ' ' + unitText : '');
+    if (day && id !== 'split') { const t = E.total(M, id, dax, st, base); if (t.v != null) fact('Month to date', show(t.v)); }
+    if (now.t != null && id !== 'split') { const g = gapText(id, now); fact('Target', E.show(id, now.t) + (unitText ? ' ' + unitText : ''), ''); if (g) fact('Against target', g.text, g.ok ? 'gd' : 'bd'); }
+
+    if (id === 'split') {
+      E.PARTS.slice(1).forEach(p => { const v = E.line(M, id, dax, st, Object.assign({}, P, { part: p[0] }))[r.i].v; if (v != null) fact(p[1], E.fmt(v, 1) + ' h'); });
+      return card(E.fmt(now.v, 1), 'of 24 hours worked', whenText, tag);
+    }
+    if (id === 'idle') {
+      M.D.reasons.map((n, i) => ({ n, v: E.line(M, id, dax, st, Object.assign({}, P, { reason: i }))[r.i].v })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 3).forEach(x => fact(x.n, E.fmt(x.v) + ' h'));
+    }
+    if (id === 'kmpl') {
+      const T = tippers(st).map(n => ({ n, c: E.line(M, id, dax, st, Object.assign({}, P, { tipper: n }))[r.i] })).filter(x => x.c.v != null).sort((a, b) => a.c.v - b.c.v);
+      if (T.length > 1) { fact('Lowest tipper', T[0].n + ', ' + E.fmt(T[0].c.v, 2), 'bd'); fact('Highest tipper', T[T.length - 1].n + ', ' + E.fmt(T[T.length - 1].c.v, 2), 'gd'); }
+    }
+    if (isAll() && id !== 'idle') {
+      const E2 = E.entities(M, id).map(e => ({ n: e.name, v: E.line(M, id, dax, e.s, base)[r.i].v })).filter(x => x.v != null).sort((a, b) => (b.v - a.v) * (k.add ? 1 : k.dir || 1));
+      if (E2.length > 1) { const rated = k.dir && !k.add, a = E2[0], z = E2[E2.length - 1]; fact(rated ? 'Best site' : 'Highest site', a.n + ', ' + E.show(id, a.v, P), rated ? 'gd' : ''); fact(rated ? 'Weakest site' : 'Lowest site', z.n + ', ' + E.show(id, z.v, P), rated ? 'bd' : ''); }
+    }
+    const used = figures(id, now); if (used) fact(whenText + ' figures', used);
+    return card(E.show(id, now.v, P), k.pct ? '' : id === 'lost' ? 'a day per machine' : u, whenText, tag);
+  }
   function pageOverview() {
-    const M = S.M, st = scopeSites(), five = ['target', 'coal', 'ob', 'avail', 'lost'].filter(id => E.inView(M, id, S.view, st)), after = [];
-    const cards = five.map((id, n) => {
-      const k = E.K[id], hero = n === 0, day = S.view !== 'month', dax = E.axis(M, id, S.view, S.fy, st, true), L = E.line(M, id, dax, st, opt()), r = E.reading(M, id, dax, L, opt()), tot = day ? E.total(M, id, dax, st, opt()) : null;
-      const sp = el('div', { class: 'sp' }), P = opt(), u = E.unit(id, P); if (!r) return null; const when = dax.list[r.i];
-      let tag = null; if (r.d != null) { const flat = !r.d, t = flat ? 'No change' : k.pct ? E.fmt(Math.abs(r.d), 1) + ' pts' : r.b.v ? E.fmt(Math.abs(r.d / (when.part ? r.b.v / dax.list[r.j].days : r.b.v)) * 100) + '%' : E.fmt(Math.abs(r.d), k.dp); tag = el('span', { class: 'tag ' + (flat ? 'flat' : r.tone > 0 ? 'good' : 'bad') }, flat ? null : icon(r.d > 0 ? 'up' : 'down'), t); }
-      after.push(() => S.charts.push(Ribbon.Chart(sp, { labels: dax.list.map(p => ({ ax: p.ax })), series: [{ name: '', color: hero ? (dark() ? '#EAF3FF' : '#DCEBFF') : accent(), vals: L.map(x => x.v) }], zero: !!k.add, pct: k.pct, axis: String, fmt: String }, { mini: true, calm, still: calm() })));
-      return el('button', { type: 'button', class: 'card kpi tilt' + (hero ? ' hero' : ''), 'data-k': '4', onclick: () => go(id), 'aria-label': k.name + ', open details' }, el('h3', {}, id === 'lost' ? 'Avoidable lost hours' : k.name), el('div', { class: 'big' }, E.show(id, r.now.v, P), el('small', {}, k.pct ? '' : id === 'lost' ? 'a day per machine' : u)), el('div', { class: 'sub', style: 'display:flex;gap:.45rem;align-items:center' }, el('span', {}, when.short + (when.part ? ' so far' : '')), tag), day ? el('div', { class: 'sub' }, 'Month to date ', el('b', {}, E.show(id, tot.v, P))) : null, sp);
-    }).filter(Boolean);
+    const M = S.M, st = scopeSites(), shown = tabsNow();
     const A = E.alerts(M, st), names = A.length === 1 ? '1 point' : A.length + ' points';
     const al = el('section', { class: 'card al' }, el('h2', {}, 'Needs attention', A.length ? el('small', {}, names) : null), A.length ? el('ul', {}, A.map(a => { const inner = [icon(a.kind === 'bad' ? 'down' : 'warn'), el('b', {}, a.head), el('span', {}, a.text)], act = a.kpi ? () => go(a.kpi) : isAll() && a.site != null ? () => { S.scope = a.site; go(a.data ? 'overview' : 'target'); } : a.kind === 'bad' ? () => go('target') : null; return el('li', { class: a.kind }, act ? el('button', { type: 'button', onclick: act }, inner) : el('div', {}, inner)); })) : el('p', { class: 'mut' }, 'Nothing needs attention in the latest data.'));
-    const tr = ['ob', 'coal'].filter(id => E.inView(M, id, S.view, st)).map(id => { const B = build(id, { sites: st, plain: true }); return chartCard(B, { small: true }); });
-    const page = el('div', { style: 'display:contents' }, el('div', { class: 'kpis', style: cards.length < 5 && innerWidth > 1100 ? 'grid-template-columns:1.18fr repeat(' + (cards.length - 1) + ',1fr)' : '' }, cards), el('div', { class: 'row over' + (tr.length < 2 ? ' two' : '') }, al, tr)); page.go = () => { after.forEach(f => f()); tr.forEach(c => c.start()); }; return page;
+    const NAMES = { prod: 'Production', mach: 'Machines' }, groups = [];
+    shown.forEach(k => { let g = groups.find(x => x.id === k.group); if (!g) groups.push(g = { id: k.group, list: [] }); g.list.push(k.id); });
+    const titles = [...document.querySelectorAll('#tabs .grp > span')].map(s => s.textContent);
+    const body = el('div', { class: 'ovg' }, groups.map((g, i) => el('section', {}, el('h2', {}, titles[i] || NAMES[g.id] || ''), el('div', { class: 'kcs' }, g.list.map(id => kpiCard(id, id === 'ratio' && typeof S.scope === 'number' && M.pair[S.scope] ? M.pair[S.scope].s : st))))));
+    const page = el('div', { class: 'ov' }, al, body); page.go = () => { }; return page;
   }
 
   /* ---------- install as an app ---------- */
@@ -1234,7 +1331,7 @@ async function openScene(box, spec, o) {
     o = o || {}; const M = S.M; if (!M) return; showTip(null); S.charts.forEach(c => c.destroy()); S.charts = [];
     if (typeof S.scope === 'number' && !M.sites[S.scope]) S.scope = M.master ? azSites(M)[0] : 0; if (!M.master) S.scope = 0; if (!S.cmp) S.cmp = new Set(M.all.filter(i => E.has(M, 'project', [i])));
     if (isCmp() && [...S.cmp].filter(i => i < M.all.length).length < 2) S.cmp = new Set(M.all);
-    if (!steps().includes(S.kpi)) S.kpi = steps()[0] || 'overview'; top(); tabs();
+    if (!steps().includes(S.kpi)) S.kpi = steps()[0] || 'overview'; top(); tabs(); document.body.classList.toggle('plain2d', isCmp());
     if (isCmp() && cmpEnts(S.kpi === 'project' ? 'target' : S.kpi).length < 2) E.entities(M, S.kpi === 'project' ? 'target' : S.kpi).slice(0, 4).forEach(e => e.s.forEach(i => S.cmp.add(i)));
     const none = !tabsNow().length, page = none ? el('section', { class: 'card pop' }, el('p', {}, 'No ' + (S.view === 'month' ? 'month' : 'day') + '-wise data for ' + scopeName() + '.')) : S.kpi === 'overview' ? pageOverview() : pageKpi(S.kpi); if (none) page.go = () => { }; $('#main').replaceChildren(...notes(), page); placeSegs(); const t = performance.now(); page.go();
     if (o.still) S.charts.forEach(c => c.leave()); store.set('gm.ui.' + S.key.slice(0, 6), JSON.stringify({ scope: S.scope, kpi: S.kpi, view: S.view }));

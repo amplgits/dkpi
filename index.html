@@ -182,6 +182,7 @@ main{padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
 .msg{max-width:90%;padding:.55rem .75rem;border-radius:13px;white-space:pre-line;overflow-wrap:anywhere}.msg.me{align-self:flex-end;background:var(--brand2);color:#fff;text-align:left}.msg.bot{align-self:flex-start;background:var(--surface2);border:1px solid var(--line)}
 .msg small{display:block;margin-top:.35rem;color:var(--muted)}.msg .btn{margin-top:.4rem}
 .chat form{display:flex;gap:.45rem;padding:.6rem;border-top:1px solid var(--line)}.chat form input{flex:1;min-width:0;font-size:max(16px,1rem)}
+.pinform{display:flex;gap:.4rem;margin-top:.45rem}.chat form.pinform{padding:0;border:0}.pinform input{width:8rem;flex:1}
 .btn.rec{color:#fff;background:#C2241B;border-color:transparent}
 @media (max-width:700px){.chat{right:0;bottom:0;width:100vw;height:88dvh;border-radius:16px 16px 0 0}.ask span{display:none}.ask{width:3.2rem;justify-content:center;padding:0}main{padding-bottom:5rem}}
 .ilogo{position:absolute;left:0;top:0;width:600px;aspect-ratio:1491/780;transform-origin:0 0;pointer-events:none;visibility:hidden}
@@ -1255,12 +1256,12 @@ async function openScene(box, spec, o) {
   const base = String(DATABASE_URL).trim().replace(/\/+$/, ''); let es = null, hiddenT = 0, retry = 0, busy = false, again = false;
   function gate(title, text, btn) { closeModal(); closeChat(true); $('#ask').hidden = true; $('#gate').hidden = false; $('#gate').replaceChildren(el('img', { src: $('#logo').src, alt: 'AMPL' }), el('h1', {}, title), el('p', {}, text), btn ? el('button', { type: 'button', class: 'btn solid', onclick: () => { $('#gate').hidden = true; load(); } }, btn) : null); splashOff(); }
   function splashOff() { const s = $('#splash'); if (s) { s.classList.add('off'); setTimeout(() => s.remove(), 500); } }
-  const wrong = () => { S.M = null; if (store.get('gm.key') === S.key) store.del('gm.key'); store.del('gm.d.' + S.key.slice(0, 6)); stop(); gate('Please use the link given to you', 'This page opens only with a full link. If your link has stopped working, ask for a new one.'); };
+  const wrong = () => { S.M = null; if (store.get('gm.key') === S.key) store.del('gm.key'); store.del('gm.d.' + S.key.slice(0, 6)); store.del(chatStore()); stop(); gate('Please use the link given to you', 'This page opens only with a full link. If your link has stopped working, ask for a new one.'); };
   const azSites = M => M.all.slice().sort((a, b) => M.sites[a].n.localeCompare(M.sites[b].n));
   function accept(raw, fromStore) {
     const D = JSON.parse(raw.data), first = !S.M; S.version = raw.version; S.notice = raw.notice || ''; S.offline = !!fromStore; S.M = E.load(D);
     if (first) { let u = {}; try { u = JSON.parse(store.get('gm.ui.' + S.key.slice(0, 6)) || '{}'); } catch (_) { } if (['day', 'week', 'month'].includes(u.view)) S.view = u.view; if (u.kpi) S.kpi = u.kpi; S.scope = S.M.master ? azSites(S.M)[0] : 0; }
-    $('#gate').hidden = true; if (modal) closeModal(); render({ still: !first }); splashOff(); $('#ask').hidden = !chatUrl || !$('#chat').hidden;
+    $('#gate').hidden = true; if (modal) closeModal(); render({ still: !first }); splashOff(); $('#ask').hidden = !chatAllowed() || !$('#chat').hidden;
   }
   async function load() {
     if (busy) { again = true; return; } busy = true;
@@ -1356,26 +1357,49 @@ async function openScene(box, spec, o) {
   /* ---------- ask your data: typed or spoken. The answer is calculated by the backend, never here or by the AI ---------- */
   const chatUrl = typeof CHAT_URL === 'string' ? CHAT_URL.trim() : '';
   const LANGS = [['en', 'English', 'en-IN'], ['hi', 'हिन्दी', 'hi-IN'], ['bn', 'বাংলা', 'bn-IN']];
-  const SORRY = { link: 'This link no longer works.', nokey: 'The OpenAI key has not been added yet.', limit: 'Today\'s question limit is reached. Please try again tomorrow.', server: 'Sorry, that did not work. Please try again.' };
+  const SORRY = { link: 'This link no longer works.', master: 'The chat works only on the main link.', nopin: 'The chat PIN has not been set yet.', badpin: 'That PIN is not correct.', locked: 'Too many wrong PINs. Please try again later.', nokey: 'The OpenAI key has not been added yet.', limit: 'Today\'s question limit is reached. Please try again tomorrow.', server: 'Sorry, that did not work. Please try again.' };
   let chatBuilt = false, rec = null, asking = false;
+  const chatAllowed = () => !!(chatUrl && S.M && S.M.master);             // main link only
+  const chatStore = () => 'gm.chat.' + S.key.slice(0, 6);
+  const past = () => { try { const a = JSON.parse(store.get(chatStore()) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } };
+  const remember = (q, j) => store.set(chatStore(), JSON.stringify(past().concat({ q, a: j.answer, u: j.used || '', l: j.lang }).slice(-30)));
+  const device = () => { let d = store.get('gm.dev'); if (!/^[a-z0-9]{8,40}$/.test(d || '')) { d = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(36).padStart(2, '0')).join(''); store.set('gm.dev', d); } return d; };
+  let devId = '', passNow = '';                                            // kept in memory too, for browsers that block storage
   function closeChat(clear) {
     const c = $('#chat'); if (rec) stopRec(true); c.hidden = true; if (window.speechSynthesis) speechSynthesis.cancel();
-    if (clear) { c.replaceChildren(); chatBuilt = false; } else if (chatUrl && S.M) $('#ask').hidden = false;
+    if (clear) { c.replaceChildren(); chatBuilt = false; } else if (chatAllowed()) $('#ask').hidden = false;
   }
-  const post = async body => { const r = await fetch(chatUrl, { method: 'POST', body: JSON.stringify(Object.assign({ k: S.key }, body)) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+  const post = async body => { const r = await fetch(chatUrl, { method: 'POST', body: JSON.stringify(Object.assign({ k: S.key, dev: devId || (devId = device()), pass: passNow || store.get('gm.pass') || '' }, body)) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
   function bubble(who, text, extra) { const m = el('div', { class: 'msg ' + who }, text, extra || null), box = $('#chat .msgs'); box.append(m); box.scrollTop = box.scrollHeight; return m; }
   function speakBtn(text, lang) {
     if (!window.speechSynthesis) return null;
     return el('button', { type: 'button', class: 'btn sm', 'aria-label': 'Read the answer aloud', title: 'Read aloud', onclick: () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/[▲▼—]/g, ' ')); u.lang = lang === 'bn' ? 'bn-IN' : lang === 'hi' ? 'hi-IN' : 'en-IN'; speechSynthesis.speak(u); } }, icon('say'));
   }
-  async function send(q) {
-    q = q.trim(); if (!q || asking) return; asking = true; const input = $('#chat input'); input.value = '';
-    bubble('me', q).addEventListener('click', () => { input.value = q; input.focus(); });      // tap your question to correct it
+  function answered(node, j) { node.replaceChildren(j.answer, j.used ? el('small', {}, j.used) : '', el('br'), speakBtn(j.answer, j.lang) || ''); }
+  function mine(q) { const input = $('#chat input'); bubble('me', q).addEventListener('click', () => { input.value = q; input.focus(); }); }      // tap your question to correct it
+  // after the free questions: ask for the PIN, then carry on with the question that was waiting
+  function askPin(again) {
+    const old = $('#chat .pinbox'); if (old) old.remove();
+    const pin = el('input', { type: 'password', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Chat PIN', placeholder: 'PIN', maxlength: 20 }), note = el('small', {}, '');
+    const form = el('form', { class: 'pinform', onsubmit: async e => {
+      e.preventDefault(); if (!pin.value.trim() || asking) return; asking = true; note.textContent = 'Checking…';
+      let j; try { j = await post({ pin: pin.value }); } catch (_) { j = { error: 'server' }; }
+      asking = false; pin.value = '';
+      if (!j.pass) { note.textContent = SORRY[j.error] || SORRY.server; return; }
+      passNow = j.pass; store.set('gm.pass', j.pass); box.remove(); again();
+    } }, pin, el('button', { type: 'submit', class: 'btn solid' }, 'Continue'));
+    const box = bubble('bot', 'Enter the PIN to continue.', form); box.classList.add('pinbox'); box.append(note); $('#chat .msgs').scrollTop = 1e9; pin.focus();
+  }
+  async function send(q, again) {
+    q = q.trim(); if (!q || asking) return; asking = true; $('#chat input').value = '';
+    const before = past().slice(-2).map(x => x.q);
+    if (!again) mine(q);
     const wait = bubble('bot', '…');
     try {
-      const j = await post({ q, site: typeof S.scope === 'number' ? S.M.sites[S.scope].n : '' });
-      if (j.error) wait.textContent = SORRY[j.error] || SORRY.server;
-      else wait.replaceChildren(j.answer, j.used ? el('small', {}, j.used) : '', el('br'), speakBtn(j.answer, j.lang) || '');
+      const j = await post({ q, before, site: typeof S.scope === 'number' ? S.M.sites[S.scope].n : '' });
+      if (j.error === 'pin') { wait.remove(); askPin(() => send(q, true)); }
+      else if (j.error) wait.textContent = SORRY[j.error] || SORRY.server;
+      else { answered(wait, j); remember(q, j); }
     } catch (e) { console.warn(e); wait.textContent = navigator.onLine ? SORRY.server : 'No internet connection.'; }
     asking = false; $('#chat .msgs').scrollTop = 1e9;
   }
@@ -1391,9 +1415,9 @@ async function openScene(box, spec, o) {
     r.onstop = () => {
       stream.getTracks().forEach(t => t.stop()); btn.classList.remove('rec'); btn.setAttribute('aria-label', 'Speak your question'); if (rec === me) rec = null; if (me.drop || !parts.length) return;
       const blob = new Blob(parts, { type: r.mimeType || type }), fr = new FileReader();
-      fr.onload = async () => {
-        const wait = bubble('bot', 'Listening…'); asking = true; let text = '', bad = '';
-        try { const j = await post({ audio: String(fr.result).split(',')[1], mime: blob.type, lang: $('#chat select').value }); text = j.text || ''; bad = j.error ? SORRY[j.error] || SORRY.server : text ? '' : 'I could not hear that. Please try again.'; }
+      fr.onload = async function hear() {
+        if (asking) return; const wait = bubble('bot', 'Listening…'); asking = true; let text = '', bad = '';
+        try { const j = await post({ audio: String(fr.result).split(',')[1], mime: blob.type, lang: $('#chat select').value }); if (j.error === 'pin') { asking = false; wait.remove(); return askPin(hear); } text = j.text || ''; bad = j.error ? SORRY[j.error] || SORRY.server : text ? '' : 'I could not hear that. Please try again.'; }
         catch (e) { console.warn(e); bad = SORRY.server; }
         asking = false; if (bad) wait.textContent = bad; else { wait.remove(); send(text); }
       };
@@ -1402,15 +1426,19 @@ async function openScene(box, spec, o) {
     r.start(); btn.classList.add('rec'); btn.setAttribute('aria-label', 'Stop and send'); me.timer = setTimeout(() => stopRec(false), 20000);
   }
   function openChat() {
-    const c = $('#chat'); if (!chatUrl || !S.M) return; c.hidden = false; $('#ask').hidden = true;
+    const c = $('#chat'); if (!chatAllowed()) return; c.hidden = false; $('#ask').hidden = true;
     if (!chatBuilt) {
       chatBuilt = true;
       const lang = el('select', { 'aria-label': 'Language you will speak', onchange: e => store.set('gm.lang', e.target.value) }, LANGS.map(([v, t]) => el('option', { value: v, selected: v === (store.get('gm.lang') || 'en') }, t)));
       const input = el('input', { type: 'text', 'aria-label': 'Your question', placeholder: 'Ask about your data', maxlength: 300, autocomplete: 'off' });
       const micB = el('button', { type: 'button', class: 'btn', 'aria-label': 'Speak your question', title: 'Tap to speak, tap again to send', onclick: e => mic(e.currentTarget) }, icon('mic'));
-      c.replaceChildren(el('header', {}, el('h2', {}, 'Ask your data'), lang, iconBtn('close', 'Close', () => closeChat())), el('div', { class: 'msgs', 'aria-live': 'polite' }),
+      const clear = el('button', { type: 'button', class: 'btn sm', onclick: () => { store.del(chatStore()); closeChat(true); openChat(); } }, 'Clear');
+      c.replaceChildren(el('header', {}, el('h2', {}, 'Ask your data'), lang, clear, iconBtn('close', 'Close', () => closeChat())), el('div', { class: 'msgs', 'aria-live': 'polite' }),
         el('form', { onsubmit: e => { e.preventDefault(); send(input.value); } }, micB, input, el('button', { type: 'submit', class: 'btn solid', 'aria-label': 'Send' }, icon('send'))));
       bubble('bot', 'Ask in English, Hindi, Hinglish or Bengali. For speaking, first choose the language above.\nExample: coal produced this month');
+      const old = past();                                                  // the earlier chat saved on this browser
+      old.forEach(x => { mine(x.q); answered(bubble('bot', ''), { answer: x.a, used: x.u, lang: x.l }); });
+      $('#chat .msgs').scrollTop = 1e9;
     }
     if (matchMedia('(pointer: fine)').matches) $('#chat input').focus();
   }

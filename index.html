@@ -154,6 +154,10 @@ table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:
 
 #tip{position:fixed;z-index:90;left:0;top:0;min-width:11rem;max-width:min(22rem,92vw);padding:.65rem .8rem;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 40px -14px rgba(0,25,60,.55);pointer-events:none;opacity:0;transition:opacity .12s;font-size:.93rem}#tip.on{opacity:1}
 #tip h4{margin:0 0 .3rem;font:600 .9rem var(--body);color:var(--muted)}#tip .v{font:700 1.3rem/1.15 var(--head);letter-spacing:-.02em}#tip .l{display:flex;gap:.55rem;align-items:center;padding:.08rem 0}#tip .l span:nth-child(2){flex:1;color:var(--muted)}#tip .l.hi span{color:var(--ink);font-weight:600}#tip .l b{font-weight:700;font-variant-numeric:tabular-nums}#tip .k{width:.95rem;height:4px;border-radius:2px;flex:none}#tip p{margin:.3rem 0 0;font-size:.85rem;color:var(--muted)}
+.tip24 .g{display:grid;grid-template-columns:auto 1fr auto auto;gap:0 .6rem}#tip .tip24 h4{font:700 1rem var(--head);color:var(--ink);margin-bottom:.35rem}
+.tip24 .r{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;padding:.16rem .3rem;margin:0 -.3rem;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}.tip24 .r.hi{background:var(--surface2)}.tip24 .r i{width:.75rem;height:.75rem;border-radius:50%}.tip24 .r b{text-align:right}.tip24 .r>span:last-child{text-align:right;color:var(--muted)}
+.tip24 .sum{border-top:1px solid var(--line);border-radius:0;margin-top:.3rem;padding-top:.4rem}.tip24 .sum b:first-child{grid-column:1/3;text-align:left}
+.h24:not(.scale):hover .br24{outline:2px solid var(--ink);outline-offset:1px}
 .modal{position:fixed;inset:0;z-index:80;padding:clamp(0px,1.6vw,26px);background:rgba(3,18,40,.55);backdrop-filter:blur(5px);display:flex}.modal>.card{flex:1;display:flex;flex-direction:column;padding:1rem 1.2rem .8rem}.modal .plot{margin-top:.3rem}canvas.gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;border-radius:12px;outline-offset:-3px}canvas.gl:active{cursor:grabbing}
 .hint{position:absolute;left:50%;top:.2rem;transform:translateX(-50%);padding:.3rem .8rem;border-radius:9px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--muted);pointer-events:none;white-space:nowrap}
 .pop{max-width:34rem;margin:auto;flex:0 1 auto!important}.pop p{margin:.5rem 0}
@@ -1289,7 +1293,18 @@ async function openScene(box, spec, o) {
       if (cmp) cmpEnts(id).forEach(e => { const R = E.rows(M, id, ax.grain, e.s); addRow(e.name, e.name + ', ' + E.rangeName(M, ax), R.filter(r => rows.some(p => p.in(r)))); });
       else { const R = E.rows(M, id, ax.grain, st); rows.forEach(p => addRow(p.label, p.long, R.filter(p.in))); if (ax.kind !== 'years' && data.length > 1) addRow('Total', E.rangeName(M, ax), R.filter(r => rows.some(p => p.in(r))), true); }
       if (!data.length) return null;
-      const bar = d => { const sum = Math.max(24, d.v.reduce((a, b) => a + b, 0)); return el('div', { class: 'h24' + (d.total ? ' tot' : '') }, el('span', { class: 'lb' }, d.label), el('div', { class: 'br24' }, d.v.map((v, i) => { if (v <= 0) return null; const tip = e => showTip(el('div', {}, el('h4', {}, d.long), el('div', { class: 'l' }, el('span', { class: 'k', style: 'background:' + PART_COL[i] }), el('span', {}, E.PARTS[i][1]), el('b', {}, E.fmt(v, 2) + ' h'))), e.currentTarget, e.offsetX, e.offsetY); return el('i', { style: 'width:' + (v / sum * 100).toFixed(3) + '%;--c:' + PART_COL[i], 'aria-label': E.PARTS[i][1] + ' ' + E.fmt(v, 2) + ' hours', onpointermove: tip, onpointerdown: tip, onpointerleave: () => showTip(null) }, el('span', {}, E.fmt(v, 2))); }))); };
+      // the whole breakup of the bar under the mouse or finger: hours, share of the day and the total
+      const breakup = (d, hit) => {
+        const all = d.v.reduce((a, b) => a + b, 0), day = Math.max(24, all), pc = v => E.fmt(v / day * 100, 2) + '%';
+        return el('div', { class: 'tip24' }, el('h4', {}, d.long), el('div', { class: 'g' },
+          d.v.map((v, i) => el('div', { class: 'r' + (i === hit ? ' hi' : '') }, el('i', { style: 'background:' + PART_COL[i] }), el('span', {}, E.PARTS[i][1]), el('b', {}, E.fmt(v, 2) + ' h'), el('span', {}, pc(v)))),
+          el('div', { class: 'r sum' }, el('b', {}, 'Total'), el('b', {}, E.fmt(all, 2) + ' h'), el('span', {}, pc(all)))));
+      };
+      const bar = d => {
+        const sum = Math.max(24, d.v.reduce((a, b) => a + b, 0));
+        const tip = e => { const r = e.currentTarget.getBoundingClientRect(), p = e.target.closest('[data-i]'); showTip(breakup(d, p ? +p.dataset.i : -1), e.currentTarget, e.clientX - r.left, e.clientY - r.top); };
+        return el('div', { class: 'h24' + (d.total ? ' tot' : ''), onpointermove: tip, onpointerdown: tip, onpointerleave: e => { if (e.pointerType === 'mouse') showTip(null); } }, el('span', { class: 'lb' }, d.label), el('div', { class: 'br24' }, d.v.map((v, i) => v <= 0 ? null : el('i', { 'data-i': i, style: 'width:' + (v / sum * 100).toFixed(3) + '%;--c:' + PART_COL[i], 'aria-label': E.PARTS[i][1] + ' ' + E.fmt(v, 2) + ' hours' }, el('span', {}, E.fmt(v, 2))))));
+      };
       const bars = () => el('div', { class: 'bars24', style: '--n:' + data.length }, data.map(bar), el('div', { class: 'h24 scale', 'aria-hidden': 'true' }, el('span', { class: 'lb' }), el('div', {}, [0, 25, 50, 75, 100].map(x => el('span', {}, x + '%')))));
       const table = () => el('div', { class: 'scr' }, dataTable({ head: [cmp ? 'Site' : 'Period'].concat(E.PARTS.map(p => p[1] + ', h')), rows: data.map(d => [d.long].concat(d.v.map(v => E.fmt(v, 2)))) }));
       const body = el('div', { class: 'b24' }, bars()); let asTable = false;
@@ -1306,6 +1321,8 @@ async function openScene(box, spec, o) {
       cards.length ? el('div', { class: 'g24' }, cards) : el('section', { class: 'card pop' }, el('p', {}, 'No data for this selection.')));
     page.go = () => { }; return page;
   }
+  // on a touch screen the breakup stays until the next tap elsewhere
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && $('#tip .tip24') && !e.target.closest('.h24')) showTip(null); }, true);
   function pageRank() {
     const M = S.M, k = E.K.rank, st = scopeSites('rank'), all = M.plants.filter(r => st.includes(r.s) && r.o > 0), models = [...new Set(all.map(r => r.m))].sort((a, b) => all.filter(r => r.m === b).length - all.filter(r => r.m === a).length); if (!models.includes(S.model)) S.model = '';
     const model = S.model || models[0], years = [...new Set(all.map(r => E.fyOf(r.mo)))].sort(), y = years[years.length - 1], ms = [...new Set(all.filter(r => E.fyOf(r.mo) === y).map(r => r.mo))].sort(), at = ms.includes(S.rankAt) ? S.rankAt : ms[ms.length - 1];

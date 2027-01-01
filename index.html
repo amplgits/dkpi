@@ -1491,8 +1491,13 @@ async function openScene(box, spec, o) {
   const wrong = () => { S.M = null; if (store.get('gm.key') === S.key) store.del('gm.key'); store.del('gm.d.' + S.key.slice(0, 6)); store.del(chatStore()); stop(); gate('Please use the link given to you', 'This page opens only with a full link. If your link has stopped working, ask for a new one.'); };
   const azSites = M => M.all.slice().sort((a, b) => M.sites[a].n.localeCompare(M.sites[b].n));
   function accept(raw, fromStore) {
-    const D = JSON.parse(raw.data), first = !S.M; S.version = raw.version; S.notice = raw.notice || ''; S.offline = !!fromStore; S.M = E.load(D);
+    const D = JSON.parse(raw.data), first = !S.M, was = S.M; if (raw.version !== S.version) lastReport = null; S.version = raw.version; S.notice = raw.notice || ''; S.offline = !!fromStore; S.M = E.load(D);
     if (first) { let u = {}; try { u = JSON.parse(store.get('gm.ui.' + S.key.slice(0, 6)) || '{}'); } catch (_) { } if (['day', 'week', 'month'].includes(u.view)) S.view = u.view; if (u.kpi) S.kpi = u.kpi; S.scope = S.M.master ? azSites(S.M)[0] : 0; }
+    else {                                                                  // a new Excel can have other sites: stay on the same site by its name
+      const at = i => S.M.sites.findIndex(x => x.n === was.sites[i].n);
+      if (typeof S.scope === 'number') { const i = at(S.scope); S.scope = i >= 0 ? i : S.M.master ? azSites(S.M)[0] : 0; }
+      if (S.cmp) { const c = [...S.cmp].filter(i => was.sites[i]).map(at).filter(i => i >= 0); S.cmp = c.length > 1 ? new Set(c) : null; }
+    }
     $('#gate').hidden = true; if (modal && !modal.keep) closeModal(); render({ still: !first }); splashOff(); $('#ask').hidden = !chatAllowed() || !$('#chat').hidden;
   }
   async function refresh() {

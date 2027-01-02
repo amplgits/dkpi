@@ -654,8 +654,8 @@ const Ribbon = (function () {
       if (mini) f.pitch = n > 1 ? (f.x1 - f.x0 - 8) / (n - 1) : 0;
       f.X = i => n > 1 ? f.x0 + inX + i * f.pitch : (f.x0 + f.x1) / 2;
       f.Y = v => f.y1 - (v - f.lo) / (f.hi - f.lo) * (f.y1 - f.y0);
-      f.lw = S.flat ? 2.4 : mini ? 3.2 : S.series.length > 1 ? clamp(fs * .3, 3.2, 5) : clamp(fs * .42, 4.4, 7.5);
-      f.r = mini ? 0 : S.flat ? 2.8 : S.series.length > 1 ? clamp(Math.min(fs * .36, f.pitch * .2), 2.6, 6) : clamp(Math.min(fs * .5, f.pitch * .27), 3, 9);
+      f.lw = S.flat && S.series.length > 1 ? 2.4 : mini ? 3.2 : S.series.length > 1 ? clamp(fs * .3, 3.2, 5) : clamp(fs * .42, 4.4, 7.5);
+      f.r = mini ? 0 : S.flat && S.series.length > 1 ? 2.8 : S.series.length > 1 ? clamp(Math.min(fs * .36, f.pitch * .2), 2.6, 6) : clamp(Math.min(fs * .5, f.pitch * .27), 3, 9);
       const per = clamp(Math.round(f.pitch / 5), 3, 14);
       f.lines = S.stacked ? stack(f, per) : S.series.map(s => { const P = s.vals.map((v, i) => v == null ? null : [f.X(i), f.Y(v)]); return { P, segs: pieces(P).map(q => curve(q, per)) }; });
       return f;
@@ -720,7 +720,7 @@ const Ribbon = (function () {
     function trace(q) { cx.beginPath(); q.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); }
     function ball(x, y, r, col, open, a) {
       cx.save(); cx.globalAlpha = a == null ? 1 : a;
-      if (spec.flat) { cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fillStyle = open ? T.card : col; cx.fill(); cx.lineWidth = 1.4; cx.strokeStyle = open ? col : T.card; cx.stroke(); cx.restore(); return; }
+      if (spec.flat && spec.series.length > 1) { cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fillStyle = open ? T.card : col; cx.fill(); cx.lineWidth = 1.4; cx.strokeStyle = open ? col : T.card; cx.stroke(); cx.restore(); return; }
       const g = cx.createRadialGradient(x - r * .35, y - r * .42, r * .08, x, y, r);
       g.addColorStop(0, '#ffffff'); g.addColorStop(.28, mix(col, '#ffffff', .45)); g.addColorStop(.72, col); g.addColorStop(1, mix(col, '#000000', .38));
       cx.beginPath(); cx.arc(x, y, r + 1.2, 0, 6.2832); cx.fillStyle = T.card; cx.fill();
@@ -747,7 +747,7 @@ const Ribbon = (function () {
         if (S.fore && !mini) { const q = pieces(S.fore.map((v, i) => v == null ? null : [f.X(i), f.Y(v)]))[0]; if (q && q.length > 1) { const col = S.series[0].color; cx.save(); face(q, mix(col, T.card, .55), dx, dy, .55); cx.setLineDash([1, f.lw * 2]); cx.lineWidth = f.lw; cx.strokeStyle = col; trace(q); cx.stroke(); cx.restore(); } }
         order.forEach(k => {
           const s = S.series[k], l = f.lines[k], a = focus >= 0 && focus !== k ? .14 : 1, col = s.color; cx.globalAlpha = a;
-          if (!multi && S.zero) l.segs.forEach(q => { if (q.length < 2) return; const g = cx.createLinearGradient(0, Math.min(...q.map(p => p[1])), 0, f.y1); g.addColorStop(0, rgba(col, T.dark ? .42 : .30)); g.addColorStop(1, rgba(col, .02)); trace(q); cx.lineTo(q[q.length - 1][0], f.y1); cx.lineTo(q[0][0], f.y1); cx.closePath(); cx.fillStyle = g; cx.fill(); });
+          if (!multi && S.zero && !S.flat) l.segs.forEach(q => { if (q.length < 2) return; const g = cx.createLinearGradient(0, Math.min(...q.map(p => p[1])), 0, f.y1); g.addColorStop(0, rgba(col, T.dark ? .42 : .30)); g.addColorStop(1, rgba(col, .02)); trace(q); cx.lineTo(q[q.length - 1][0], f.y1); cx.lineTo(q[0][0], f.y1); cx.closePath(); cx.fillStyle = g; cx.fill(); });
           l.segs.forEach(q => {
             if (q.length < 2) return; face(q, col, dx, dy, multi ? a * (S.series.length > 4 && focus !== k ? .5 : .85) : 1);
             let g = col; if (!S.flat) { g = cx.createLinearGradient(q[0][0], 0, q[q.length - 1][0], 0); g.addColorStop(0, mix(col, '#ffffff', .18)); g.addColorStop(.5, col); g.addColorStop(1, mix(col, '#000000', .14)); }
@@ -800,7 +800,7 @@ const Ribbon = (function () {
           if (!last && deep.some(p => p[0] > b[0] - 1 && p[0] < b[2] + 1 && p[1] > b[1] - 3 && p[1] < b[3] + 3)) continue;
           placed.push(b); cx.textAlign = 'center'; cx.textBaseline = 'middle';
           if (last) { const g = cx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, mix(s.color, '#000000', T.dark ? .28 : .08)); g.addColorStop(1, mix(s.color, '#000000', T.dark ? .55 : .42)); cx.fillStyle = g; rr(x, y, w, h, h * .32); cx.fill(); cx.fillStyle = '#fff'; }
-          else cx.fillStyle = T.ink;
+          else { cx.lineWidth = 5; cx.lineJoin = 'round'; cx.strokeStyle = T.card; cx.strokeText(txt, x + w / 2, y + h / 2 + .5); cx.fillStyle = T.ink; }      // the target line never cuts a figure
           cx.fillText(txt, x + w / 2, y + h / 2 + .5); break;
         }
       });
@@ -1123,7 +1123,7 @@ async function openScene(box, spec, o) {
     const mx = Math.max(0, ...B.series.flatMap(s => s.vals.map(v => v || 0))), af = axisFmt(mx, k); B.axNote = af.n;
     const stacked = id === 'split' && !ents;
     B.spec = { allX: ax.kind === 'day', labels: ax.list.map(p => ({ ax: p.ax, long: p.long, part: p.part })), series: B.series, zero: !!k.zero, pct: !!k.pct, stacked, max: 24, target: B.target, axis: stacked ? v => v + ' h' : af.f, fmt: v => stacked ? E.fmt(v, 1) : (k.add && mx >= 1e5 && B.multi) ? af.f(v) : E.show(id, v, P), aria: k.name + '. ' + (B.read ? B.read.text : '') };
-    B.spec.flat = B.multi && !stacked || isCmp() && !o.sites;   // two or more lines: plain lines. One line: ribbon and shadow
+    B.spec.flat = !stacked;   // every line graph is a plain line: no ribbon, no shadow, no shading below it
     B.spec.showAll = isCmp() && !o.sites && B.series.length < 4;                  // 2 or 3 sites compared: write every value
     B.tip = i => tipFor(B, i);
     B.table = tableFor(B, P);
@@ -1142,7 +1142,7 @@ async function openScene(box, spec, o) {
     L.forEach(x => B.series.push({ name: x.n, color: x.c, vals: cmp ? x.p.act.map((v, i) => v == null ? x.p.fore[i] : v) : x.p.act, tot: { v: x.p.fin, n: x.p.fin, d: 0, t: null }, p: x.p, ent: x.ent, res: [] }));
     const mx = Math.max(...L.map(x => x.p.fin)), af = axisFmt(mx, B.k); B.axNote = af.n; B.points = 9;
     B.read = { text: cmp ? 'Expected totals for ' + E.monLong(M.month) + ' if each site keeps its present pace.' : E.fmt(p.sofar) + ' ' + unit + ' in ' + p.days + ' reported days. At this pace the month will end near ' + E.fmt(p.fin) + ' ' + unit + '.' };
-    B.spec = { allX: true, labels: Array.from({ length: end }, (_, i) => ({ ax: String(i + 1), long: (i + 1) + ' ' + E.monLong(M.month) + (i + 1 > p.lastD ? ' (expected)' : ''), part: cmp && i + 1 > p.lastD })), series: B.series, zero: true, axis: af.f, fmt: v => cmp ? af.f(v) : E.fmt(v), fore: cmp ? null : p.fore, aria: B.read.text, flat: cmp };
+    B.spec = { allX: true, labels: Array.from({ length: end }, (_, i) => ({ ax: String(i + 1), long: (i + 1) + ' ' + E.monLong(M.month) + (i + 1 > p.lastD ? ' (expected)' : ''), part: cmp && i + 1 > p.lastD })), series: B.series, zero: true, axis: af.f, fmt: v => cmp ? af.f(v) : E.fmt(v), fore: cmp ? null : p.fore, aria: B.read.text, flat: true };
     B.tip = i => { const d = B.spec.labels[i]; return el('div', {}, el('h4', {}, d.long), cmp ? B.series.slice().sort((a, b) => (b.vals[i] || 0) - (a.vals[i] || 0)).map(s => tipRow(s, E.fmt(s.vals[i]))) : [el('div', { class: 'v' }, E.fmt(p.act[i] != null ? p.act[i] : p.fore[i]) + ' ', el('span', { style: 'font-size:.7em' }, unit)), el('p', {}, p.act[i] != null ? 'Total since the 1st' : 'Expected total at the present pace')]); };
     B.table = { head: ['Date'].concat(B.series.map(s => s.name + ', ' + unit)), rows: B.spec.labels.map((l, i) => [l.long].concat(B.series.map(s => E.fmt(s.vals[i] != null ? s.vals[i] : cmp ? null : p.fore[i])))) };
     B.spec.showAll = !!cmp && B.series.length < 4;
@@ -1319,7 +1319,7 @@ async function openScene(box, spec, o) {
     const goal = !B.project && L.some(x => x.tot.t != null), dir = B.k.dir || 1, stacked = id === 'split' && !isAll() && !isCmp();
     if (!stacked && B.ax.kind !== 'years') L.sort((a, b) => goal && a.tot.t && b.tot.t ? a.tot.v / a.tot.t - b.tot.v / b.tot.t : id === 'idle' || B.k.add || B.project ? b.tot.v - a.tot.v : (a.tot.v - b.tot.v) * dir);
     const isIdle = id === 'idle' && !isAll() && !isCmp(), mxv = Math.max(...L.map(x => x.tot.v)), one = !B.project && B.ax.list.length === 1, noSpark = innerWidth < 380, tight = goal && !B.k.pct;
-    const rowsOut = L.map(x => { const g = goal ? gapText(id, x.tot) : null, act = open && x.e ? () => open(x.e) : null; return el('tr', { tabindex: act ? 0 : null, onclick: act, onkeydown: act ? ev => { if (ev.key === 'Enter') act(); } : null, onpointerenter: x.i != null ? () => chartOf() && chartOf().focus(x.i) : null, onpointerleave: x.i != null ? () => chartOf() && chartOf().focus(null) : null }, el('td', {}, el('span', { class: 'nm' }, el('span', { class: 'dot', style: 'background:' + x.color }), x.name)), noSpark ? null : el('td', { style: 'width:' + (tight ? 3.4 : 5) + 'rem' }, isIdle || one ? el('div', { class: 'br go' }, el('i', { style: '--c:' + x.color + ';height:.8rem' + (x.tot.v ? '' : ';display:none') + ';width:' + Math.max(3, x.tot.v / mxv * (tight ? 42 : 62)) + 'px' })) : spark(x.vals, x.color, tight, isCmp() || B.multi)), el('td', {}, el('b', {}, x.plain ? E.fmt(x.tot.v) : B.project ? E.fmt(x.tot.v) : E.show(id, x.tot.v, P))), goal && id !== 'target' && id !== 'disp' ? el('td', {}, x.tot.t != null ? E.show(id, x.tot.t) : '–') : null, goal ? el('td', { class: g ? g.ok ? 'gd' : 'bd' : '' }, g ? (x.tot.v >= x.tot.t ? '+' : '−') + (B.k.pct ? E.fmt(Math.abs(x.tot.v - x.tot.t), 1) : E.fmt(Math.abs(x.tot.v / x.tot.t - 1) * 100) + '%') : '–') : null); });
+    const rowsOut = L.map(x => { const g = goal ? gapText(id, x.tot) : null, act = open && x.e ? () => open(x.e) : null; return el('tr', { tabindex: act ? 0 : null, onclick: act, onkeydown: act ? ev => { if (ev.key === 'Enter') act(); } : null, onpointerenter: x.i != null ? () => chartOf() && chartOf().focus(x.i) : null, onpointerleave: x.i != null ? () => chartOf() && chartOf().focus(null) : null }, el('td', {}, el('span', { class: 'nm' }, el('span', { class: 'dot', style: 'background:' + x.color }), x.name)), noSpark ? null : el('td', { style: 'width:' + (tight ? 3.4 : 5) + 'rem' }, isIdle || one ? el('div', { class: 'br go' }, el('i', { style: '--c:' + x.color + ';height:.8rem' + (x.tot.v ? '' : ';display:none') + ';width:' + Math.max(3, x.tot.v / mxv * (tight ? 42 : 62)) + 'px' })) : spark(x.vals, x.color, tight, true)), el('td', {}, el('b', {}, x.plain ? E.fmt(x.tot.v) : B.project ? E.fmt(x.tot.v) : E.show(id, x.tot.v, P))), goal && id !== 'target' && id !== 'disp' ? el('td', {}, x.tot.t != null ? E.show(id, x.tot.t) : '–') : null, goal ? el('td', { class: g ? g.ok ? 'gd' : 'bd' : '' }, g ? (x.tot.v >= x.tot.t ? '+' : '−') + (B.k.pct ? E.fmt(Math.abs(x.tot.v - x.tot.t), 1) : E.fmt(Math.abs(x.tot.v / x.tot.t - 1) * 100) + '%') : '–') : null); });
     const sec = el('section', { class: 'card list' }, el('div', { class: 'lhd' }, el('h3', {}, title), iconBtn('grow', 'Enlarge this list', () => { const c = sec.querySelector('table').cloneNode(true); openModal(el('div', { class: 'card big-pop' }, el('div', { class: 'hd' }, el('div', { class: 't' }, el('h2', {}, B.k.name + ': ' + title)), iconBtn('close', 'Close', closeModal)), el('div', { class: 'scr' }, c)), null, title); })), el('div', { class: 'scr' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, B.project ? '' : B.range), noSpark ? null : el('th', {}), el('th', {}, B.k.pct ? 'Value' : val === 'Trips' ? 'Trips' : [{ 'm³ per hour': 'm³/hr', 'km per litre': 'km/l', 'litres per m³': 'l/m³', 'm³ per tonne': 'm³/t' }[plainUnit] || plainUnit, plainUnit !== B.unit ? [el('br'), '(assumed)'] : null]), goal && id !== 'target' && id !== 'disp' ? el('th', {}, 'Target') : null, goal ? el('th', {}, B.k.pct ? 'Gap, pts' : 'Gap') : null)), el('tbody', {}, rowsOut)))); return sec;
   }
 
